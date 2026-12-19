@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OET Practice – Reading, Listening, Writing, Speaking</title>
+<meta name="description" content="Free OET practice: Reading, Listening, Writing and Speaking with answer explanations, memory tricks, tough words and Malayalam help.">
+<meta name="theme-color" content="#0f5c5a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="OET Practice">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#/" class="brand"><span class="brand-mark">OET</span><span class="brand-text">Practice</span></a>
+  <div class="top-actions">
+    <button id="mlToggle" class="chip" aria-pressed="false" title="Show Malayalam help">മലയാളം</button>
+    <button id="installBtn" class="chip chip-solid" hidden>⬇ Install</button>
+  </div>
+</header>
+<div id="timerBar" class="timerbar" hidden>
+  <span id="timerLabel">Time</span>
+  <span id="timerClock" class="clock">00:00</span>
+  <button id="timerStop" class="chip">Stop</button>
+</div>
+<main id="app" tabindex="-1"></main>
+<nav class="tabbar" aria-label="Sections">
+  <a href="#/" data-tab="home"><span>🏠</span>Home</a>
+  <a href="#/reading" data-tab="reading"><span>📖</span>Reading</a>
+  <a href="#/listening" data-tab="listening"><span>🎧</span>Listening</a>
+  <a href="#/writing" data-tab="writing"><span>✍️</span>Writing</a>
+  <a href="#/speaking" data-tab="speaking"><span>🗣️</span>Speaking</a>
+</nav>
+<script src="/data/methods.js"></script>
+<script src="/data/reading.js"></script>
+<script src="/data/listening.js"></script>
+<script src="/data/writing.js"></script>
+<script src="/data/speaking.js"></script>
+<script src="/data/tricks.js"></script>
+<script src="/data/vocab.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
