@@ -1,0 +1,211 @@
+// Recorded natural-voice audio (generated). Timings are line start times in seconds.
+window.OET = window.OET || {};
+OET.audio = {
+ "la1": {
+  "src": "/audio/la1.mp3",
+  "t": [
+   0.8,
+   3.93,
+   14.66,
+   16.79,
+   25.7,
+   27.71,
+   37.23,
+   39.42,
+   45.26,
+   48.14,
+   50.39,
+   58.29,
+   60.19,
+   62.03,
+   67.99,
+   70.02,
+   80.28,
+   82.99,
+   86.53,
+   91.84,
+   97.89,
+   100.46,
+   103.67
+  ],
+  "dur": 119.5
+ },
+ "la2": {
+  "src": "/audio/la2.mp3",
+  "t": [
+   0.8,
+   4.77,
+   11.25,
+   13.35,
+   17.54,
+   20.18,
+   25.63,
+   27.63,
+   36.23,
+   38.2,
+   41.22,
+   43.34,
+   51.88,
+   54.35,
+   56.69,
+   58.94,
+   66.1,
+   84.27,
+   86.42
+  ],
+  "dur": 93.6
+ },
+ "lb1": {
+  "src": "/audio/lb1.mp3",
+  "t": [
+   0.8
+  ],
+  "dur": 21.8
+ },
+ "lb2": {
+  "src": "/audio/lb2.mp3",
+  "t": [
+   0.8
+  ],
+  "dur": 21.3
+ },
+ "lb3": {
+  "src": "/audio/lb3.mp3",
+  "t": [
+   0.8
+  ],
+  "dur": 19.1
+ },
+ "lb4": {
+  "src": "/audio/lb4.mp3",
+  "t": [
+   0.8,
+   4.91
+  ],
+  "dur": 18.9
+ },
+ "lb5": {
+  "src": "/audio/lb5.mp3",
+  "t": [
+   0.8
+  ],
+  "dur": 19.1
+ },
+ "lb6": {
+  "src": "/audio/lb6.mp3",
+  "t": [
+   0.8
+  ],
+  "dur": 15.3
+ },
+ "lc1": {
+  "src": "/audio/lc1.mp3",
+  "t": [
+   0.8,
+   6.48,
+   25.01,
+   26.89,
+   44.88,
+   47.95,
+   66.19,
+   68.31,
+   87.36,
+   89.56
+  ],
+  "dur": 103.9
+ },
+ "lc2": {
+  "src": "/audio/lc2.mp3",
+  "t": [
+   0.8,
+   14.26,
+   29.46,
+   41.83,
+   59.1,
+   73.4
+  ],
+  "dur": 85.9
+ },
+ "speaking": {
+  "s1": [
+   "/audio/s1_0.mp3",
+   "/audio/s1_1.mp3",
+   "/audio/s1_2.mp3",
+   "/audio/s1_3.mp3",
+   "/audio/s1_4.mp3",
+   "/audio/s1_5.mp3"
+  ],
+  "s2": [
+   "/audio/s2_0.mp3",
+   "/audio/s2_1.mp3",
+   "/audio/s2_2.mp3",
+   "/audio/s2_3.mp3",
+   "/audio/s2_4.mp3",
+   "/audio/s2_5.mp3"
+  ],
+  "s3": [
+   "/audio/s3_0.mp3",
+   "/audio/s3_1.mp3",
+   "/audio/s3_2.mp3",
+   "/audio/s3_3.mp3",
+   "/audio/s3_4.mp3",
+   "/audio/s3_5.mp3"
+  ],
+  "s4": [
+   "/audio/s4_0.mp3",
+   "/audio/s4_1.mp3",
+   "/audio/s4_2.mp3",
+   "/audio/s4_3.mp3",
+   "/audio/s4_4.mp3",
+   "/audio/s4_5.mp3"
+  ],
+  "s5": [
+   "/audio/s5_0.mp3",
+   "/audio/s5_1.mp3",
+   "/audio/s5_2.mp3",
+   "/audio/s5_3.mp3",
+   "/audio/s5_4.mp3",
+   "/audio/s5_5.mp3"
+  ],
+  "s6": [
+   "/audio/s6_0.mp3",
+   "/audio/s6_1.mp3",
+   "/audio/s6_2.mp3",
+   "/audio/s6_3.mp3",
+   "/audio/s6_4.mp3",
+   "/audio/s6_5.mp3"
+  ],
+  "s7": [
+   "/audio/s7_0.mp3",
+   "/audio/s7_1.mp3",
+   "/audio/s7_2.mp3",
+   "/audio/s7_3.mp3",
+   "/audio/s7_4.mp3",
+   "/audio/s7_5.mp3"
+  ],
+  "s8": [
+   "/audio/s8_0.mp3",
+   "/audio/s8_1.mp3",
+   "/audio/s8_2.mp3",
+   "/audio/s8_3.mp3",
+   "/audio/s8_4.mp3",
+   "/audio/s8_5.mp3"
+  ],
+  "s9": [
+   "/audio/s9_0.mp3",
+   "/audio/s9_1.mp3",
+   "/audio/s9_2.mp3",
+   "/audio/s9_3.mp3",
+   "/audio/s9_4.mp3",
+   "/audio/s9_5.mp3"
+  ],
+  "s10": [
+   "/audio/s10_0.mp3",
+   "/audio/s10_1.mp3",
+   "/audio/s10_2.mp3",
+   "/audio/s10_3.mp3",
+   "/audio/s10_4.mp3",
+   "/audio/s10_5.mp3"
+  ]
+ }
+};
