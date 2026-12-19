@@ -206,6 +206,86 @@ OET.audio = {
    "/audio/s10_3.mp3",
    "/audio/s10_4.mp3",
    "/audio/s10_5.mp3"
+  ],
+  "s11": [
+   "/audio/s11_0.mp3",
+   "/audio/s11_1.mp3",
+   "/audio/s11_2.mp3",
+   "/audio/s11_3.mp3",
+   "/audio/s11_4.mp3",
+   "/audio/s11_5.mp3"
+  ],
+  "s12": [
+   "/audio/s12_0.mp3",
+   "/audio/s12_1.mp3",
+   "/audio/s12_2.mp3",
+   "/audio/s12_3.mp3",
+   "/audio/s12_4.mp3",
+   "/audio/s12_5.mp3"
+  ],
+  "s13": [
+   "/audio/s13_0.mp3",
+   "/audio/s13_1.mp3",
+   "/audio/s13_2.mp3",
+   "/audio/s13_3.mp3",
+   "/audio/s13_4.mp3",
+   "/audio/s13_5.mp3"
+  ],
+  "s14": [
+   "/audio/s14_0.mp3",
+   "/audio/s14_1.mp3",
+   "/audio/s14_2.mp3",
+   "/audio/s14_3.mp3",
+   "/audio/s14_4.mp3",
+   "/audio/s14_5.mp3"
+  ],
+  "s15": [
+   "/audio/s15_0.mp3",
+   "/audio/s15_1.mp3",
+   "/audio/s15_2.mp3",
+   "/audio/s15_3.mp3",
+   "/audio/s15_4.mp3",
+   "/audio/s15_5.mp3"
+  ],
+  "s16": [
+   "/audio/s16_0.mp3",
+   "/audio/s16_1.mp3",
+   "/audio/s16_2.mp3",
+   "/audio/s16_3.mp3",
+   "/audio/s16_4.mp3",
+   "/audio/s16_5.mp3"
+  ],
+  "s17": [
+   "/audio/s17_0.mp3",
+   "/audio/s17_1.mp3",
+   "/audio/s17_2.mp3",
+   "/audio/s17_3.mp3",
+   "/audio/s17_4.mp3",
+   "/audio/s17_5.mp3"
+  ],
+  "s18": [
+   "/audio/s18_0.mp3",
+   "/audio/s18_1.mp3",
+   "/audio/s18_2.mp3",
+   "/audio/s18_3.mp3",
+   "/audio/s18_4.mp3",
+   "/audio/s18_5.mp3"
+  ],
+  "s19": [
+   "/audio/s19_0.mp3",
+   "/audio/s19_1.mp3",
+   "/audio/s19_2.mp3",
+   "/audio/s19_3.mp3",
+   "/audio/s19_4.mp3",
+   "/audio/s19_5.mp3"
+  ],
+  "s20": [
+   "/audio/s20_0.mp3",
+   "/audio/s20_1.mp3",
+   "/audio/s20_2.mp3",
+   "/audio/s20_3.mp3",
+   "/audio/s20_4.mp3",
+   "/audio/s20_5.mp3"
   ]
  },
  "la3": {
