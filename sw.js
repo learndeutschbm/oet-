@@ -1,8 +1,8 @@
 // Offline cache for OET Practice. Bump VERSION when files change.
-const VERSION = "oet-v6";
+const VERSION = "oet-v7";
 const CORE = ["/", "/index.html", "/styles.css", "/app.js", "/manifest.webmanifest",
   "/data/methods.js", "/data/reading.js", "/data/reading2.js", "/data/reading3.js", "/data/listening.js", "/data/listening2.js", "/data/writing.js",
-  "/data/speaking.js", "/data/tricks.js", "/data/vocab.js", "/data/reading4.js", "/data/listening3.js", "/data/reading5.js", "/data/audio.js",
+  "/data/speaking.js", "/data/tricks.js", "/data/vocab.js", "/data/reading4.js", "/data/listening3.js", "/data/reading5.js", "/data/listening4.js", "/data/audio.js",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
