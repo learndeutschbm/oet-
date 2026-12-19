@@ -3,8 +3,9 @@
 An installable practice app (PWA) for the Occupational English Test: Reading, Listening, Writing and Speaking. It's a plain HTML/CSS/JS app with no build step, and it deploys to Vercel as a static site.
 
 ## Features
-- **Reading**: Part A (2 timed sets, 20 questions each), Part B (12 workplace texts), Part C (2 long texts)
-- **Listening**: Part A note completion, Part B extracts, Part C interview and presentation. Audio uses the phone's text-to-speech, with speed control and an exam "play once" mode
+- **Reading**: Part A (6 timed sets, 20 questions each), Part B (36 workplace texts in 6 exam-style sets), Part C (6 long articles)
+- **Listening**: Part A (6 consultations), Part B (24 extracts in 4 sets), Part C (6 interviews/presentations). Natural-voice recorded audio (British and American accents, with real-speech hesitations and self-corrections), speed 0.75–1.25×, a seek bar, an exam "play once" mode and tap-to-replay transcripts
+- Answer options are shuffled into a fixed order, so the correct answer isn't always in the same position
 - **Writing**: 6 case notes (Nursing, Medicine, Pharmacy, Physiotherapy, Dentistry), a 5 + 40 min exam timer, word count, autosaved drafts, model letters, a criteria checklist
 - **Speaking**: 10 role plays, 3 + 5 min timers, a voice recorder, a patient voice for practising alone, a partner card, useful phrases
 - **Every answer explains how to find it**, with the method named, plus Malayalam help
@@ -14,6 +15,9 @@ An installable practice app (PWA) for the Occupational English Test: Reading, Li
 
 ## Add more content
 Edit the files in `/data` (`reading.js`, `listening.js`, `writing.js`, `speaking.js`, `tricks.js`, `vocab.js`). After changing files, bump `VERSION` in `sw.js` so installed apps update.
+
+## Audio
+The MP3s in `/audio` were generated with the open-source Kokoro TTS model. `data/audio.js` lists each file and its line timings. If a script has no MP3, the app falls back to the browser's built-in voice.
 
 ## Run locally
 ```
