@@ -1,8 +1,8 @@
 // Offline cache for OET Practice. Bump VERSION when files change.
-const VERSION = "oet-v23";
+const VERSION = "oet-v24";
 const CORE = ["/", "/index.html", "/styles.css", "/app.js", "/manifest.webmanifest",
   "/data/methods.js", "/data/reading.js", "/data/reading2.js", "/data/reading3.js", "/data/listening.js", "/data/listening2.js", "/data/writing.js",
-  "/data/speaking.js", "/data/tricks.js", "/data/vocab.js", "/data/reading4.js", "/data/listening3.js", "/data/reading5.js", "/data/listening4.js", "/data/reading6.js", "/data/reading7.js", "/data/listening5.js", "/data/listening6.js", "/data/listening7.js", "/data/listening8.js", "/data/listening9.js", "/data/listening10.js", "/data/reading8.js", "/data/reading9.js", "/data/reading10.js", "/data/writing2.js", "/data/speaking2.js", "/data/listening11.js", "/data/listening12.js", "/data/listening13.js", "/data/audio.js",
+  "/data/speaking.js", "/data/tricks.js", "/data/vocab.js", "/data/reading4.js", "/data/listening3.js", "/data/reading5.js", "/data/listening4.js", "/data/reading6.js", "/data/reading7.js", "/data/listening5.js", "/data/listening6.js", "/data/listening7.js", "/data/listening8.js", "/data/listening9.js", "/data/listening10.js", "/data/reading8.js", "/data/reading9.js", "/data/reading10.js", "/data/writing2.js", "/data/speaking2.js", "/data/listening11.js", "/data/listening12.js", "/data/listening13.js", "/data/listening14.js", "/data/audio.js",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
