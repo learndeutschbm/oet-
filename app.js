@@ -533,7 +533,7 @@
       const line = s.patient.lines[li++];
       $("#chat").insertAdjacentHTML("beforeend", `<div class="bubble">${esc(line)}</div>`);
       const src = D.audio && D.audio.speaking && D.audio.speaking[id] && D.audio.speaking[id][li - 1];
-      if (src) { TTS.stop(); if (window._spAudio) window._spAudio.pause(); window._spAudio = new Audio(src); window._spAudio.play().catch(() => TTS.say(line, "f")); } else TTS.say(line, "f");
+      if (src) { TTS.stop(); if (window._spAudio) window._spAudio.pause(); window._spAudio = new Audio(src); window._spAudio.play().catch(() => TTS.say(line, s.g || "f")); } else TTS.say(line, s.g || "f");
     };
     $("#rec").onclick = async () => {
       if (!recOn) {
