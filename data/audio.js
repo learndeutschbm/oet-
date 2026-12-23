@@ -374,6 +374,158 @@ OET.audio = {
    "/audio/s32_3.mp3",
    "/audio/s32_4.mp3",
    "/audio/s32_5.mp3"
+  ],
+  "s31": [
+   "/audio/s31_0.mp3",
+   "/audio/s31_1.mp3",
+   "/audio/s31_2.mp3",
+   "/audio/s31_3.mp3",
+   "/audio/s31_4.mp3",
+   "/audio/s31_5.mp3"
+  ],
+  "s34": [
+   "/audio/s34_0.mp3",
+   "/audio/s34_1.mp3",
+   "/audio/s34_2.mp3",
+   "/audio/s34_3.mp3",
+   "/audio/s34_4.mp3",
+   "/audio/s34_5.mp3"
+  ],
+  "s33": [
+   "/audio/s33_0.mp3",
+   "/audio/s33_1.mp3",
+   "/audio/s33_2.mp3",
+   "/audio/s33_3.mp3",
+   "/audio/s33_4.mp3",
+   "/audio/s33_5.mp3"
+  ],
+  "s36": [
+   "/audio/s36_0.mp3",
+   "/audio/s36_1.mp3",
+   "/audio/s36_2.mp3",
+   "/audio/s36_3.mp3",
+   "/audio/s36_4.mp3",
+   "/audio/s36_5.mp3"
+  ],
+  "s38": [
+   "/audio/s38_0.mp3",
+   "/audio/s38_1.mp3",
+   "/audio/s38_2.mp3",
+   "/audio/s38_3.mp3",
+   "/audio/s38_4.mp3",
+   "/audio/s38_5.mp3"
+  ],
+  "s35": [
+   "/audio/s35_0.mp3",
+   "/audio/s35_1.mp3",
+   "/audio/s35_2.mp3",
+   "/audio/s35_3.mp3",
+   "/audio/s35_4.mp3",
+   "/audio/s35_5.mp3"
+  ],
+  "s37": [
+   "/audio/s37_0.mp3",
+   "/audio/s37_1.mp3",
+   "/audio/s37_2.mp3",
+   "/audio/s37_3.mp3",
+   "/audio/s37_4.mp3",
+   "/audio/s37_5.mp3"
+  ],
+  "s40": [
+   "/audio/s40_0.mp3",
+   "/audio/s40_1.mp3",
+   "/audio/s40_2.mp3",
+   "/audio/s40_3.mp3",
+   "/audio/s40_4.mp3",
+   "/audio/s40_5.mp3"
+  ],
+  "s39": [
+   "/audio/s39_0.mp3",
+   "/audio/s39_1.mp3",
+   "/audio/s39_2.mp3",
+   "/audio/s39_3.mp3",
+   "/audio/s39_4.mp3",
+   "/audio/s39_5.mp3"
+  ],
+  "s42": [
+   "/audio/s42_0.mp3",
+   "/audio/s42_1.mp3",
+   "/audio/s42_2.mp3",
+   "/audio/s42_3.mp3",
+   "/audio/s42_4.mp3",
+   "/audio/s42_5.mp3"
+  ],
+  "s44": [
+   "/audio/s44_0.mp3",
+   "/audio/s44_1.mp3",
+   "/audio/s44_2.mp3",
+   "/audio/s44_3.mp3",
+   "/audio/s44_4.mp3",
+   "/audio/s44_5.mp3"
+  ],
+  "s41": [
+   "/audio/s41_0.mp3",
+   "/audio/s41_1.mp3",
+   "/audio/s41_2.mp3",
+   "/audio/s41_3.mp3",
+   "/audio/s41_4.mp3",
+   "/audio/s41_5.mp3"
+  ],
+  "s46": [
+   "/audio/s46_0.mp3",
+   "/audio/s46_1.mp3",
+   "/audio/s46_2.mp3",
+   "/audio/s46_3.mp3",
+   "/audio/s46_4.mp3",
+   "/audio/s46_5.mp3"
+  ],
+  "s43": [
+   "/audio/s43_0.mp3",
+   "/audio/s43_1.mp3",
+   "/audio/s43_2.mp3",
+   "/audio/s43_3.mp3",
+   "/audio/s43_4.mp3",
+   "/audio/s43_5.mp3"
+  ],
+  "s48": [
+   "/audio/s48_0.mp3",
+   "/audio/s48_1.mp3",
+   "/audio/s48_2.mp3",
+   "/audio/s48_3.mp3",
+   "/audio/s48_4.mp3",
+   "/audio/s48_5.mp3"
+  ],
+  "s45": [
+   "/audio/s45_0.mp3",
+   "/audio/s45_1.mp3",
+   "/audio/s45_2.mp3",
+   "/audio/s45_3.mp3",
+   "/audio/s45_4.mp3",
+   "/audio/s45_5.mp3"
+  ],
+  "s50": [
+   "/audio/s50_0.mp3",
+   "/audio/s50_1.mp3",
+   "/audio/s50_2.mp3",
+   "/audio/s50_3.mp3",
+   "/audio/s50_4.mp3",
+   "/audio/s50_5.mp3"
+  ],
+  "s47": [
+   "/audio/s47_0.mp3",
+   "/audio/s47_1.mp3",
+   "/audio/s47_2.mp3",
+   "/audio/s47_3.mp3",
+   "/audio/s47_4.mp3",
+   "/audio/s47_5.mp3"
+  ],
+  "s49": [
+   "/audio/s49_0.mp3",
+   "/audio/s49_1.mp3",
+   "/audio/s49_2.mp3",
+   "/audio/s49_3.mp3",
+   "/audio/s49_4.mp3",
+   "/audio/s49_5.mp3"
   ]
  },
  "la3": {
