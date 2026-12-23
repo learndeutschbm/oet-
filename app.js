@@ -215,7 +215,7 @@
         <a class="tile" style="--c:var(--read)" href="#/reading"><span class="ic">📖</span><b>Reading</b><small>Parts A, B, C · ${D.reading.partA.length + D.reading.partB.length + D.reading.partC.length} tasks</small></a>
         <a class="tile" style="--c:var(--listen)" href="#/listening"><span class="ic">🎧</span><b>Listening</b><small>${D.listening.partA.length + D.listening.partB.length + D.listening.partC.length} tasks · natural voices</small></a>
         <a class="tile" style="--c:var(--write)" href="#/writing"><span class="ic">✍️</span><b>Writing</b><small>${D.writing.cases.length} case notes + model letters</small></a>
-        <a class="tile" style="--c:var(--speak)" href="#/speaking"><span class="ic">🗣️</span><b>Speaking</b><small>${D.speaking.cards.length} role plays + recorder</small></a>
+        <a class="tile" style="--c:var(--speak)" href="#/speaking"><span class="ic">🗣️</span><b>Speaking</b><small>${D.speaking.cards.length} role plays + sample conversations</small></a>
         <a class="tile" style="--c:var(--trick)" href="#/tricks"><span class="ic">💡</span><b>Tricks & memory</b><small>How to crack each part</small></a>
         <a class="tile" style="--c:#7a3f8f" href="#/words"><span class="ic">🔤</span><b>Tough words</b><small>${D.vocab.reduce((n, g) => n + g.w.length, 0)} words · മലയാളം</small></a>
         <a class="tile" style="--c:var(--ink2)" href="#/progress"><span class="ic">📊</span><b>Progress</b><small>Your scores</small></a>
@@ -515,9 +515,36 @@
   }
 
   // ----- Speaking -----
+  const spTabs = (a, b, on) => `<div class="tabs" style="--c:var(--speak)">${[a, b].map(([t, h], i) => `<button class="${i === on ? "on" : ""}" onclick="location.hash='${h}'">${t}</button>`).join("")}</div>`;
+  const homeTabs = on => spTabs(["🗣️ Role plays", "#/speaking"], ["🎧 Sample conversations", "#/speaking/samples"], on);
+  const cardTabs = (id, on) => spTabs(["🗣️ Practise", "#/speaking/" + id], ["🎧 Sample conversation", `#/speaking/${id}/sample`], on);
+  const practised = id => store.get("speakingDone", []).includes(id) || !!doneMap()[id];
+  function samplesHome() {
+    app.innerHTML = head("Speaking", "Hear how each role play can sound", COLORS.speaking, "ആദ്യം role play സ്വയം ചെയ്യുക. അതിനു ശേഷം sample conversation കേട്ട് താരതമ്യം ചെയ്യുക.") + homeTabs(1) + `
+      <div class="list" style="--c:var(--speak)">${D.speaking.cards.map(s => `<a class="item" href="#/speaking/${s.id}/sample"><div><b>${esc(s.title)}</b><div class="meta">${esc(s.profession)} · ${D.audio["sp_" + s.id] ? fmt(D.audio["sp_" + s.id].dur) + " min" : esc(s.setting)}</div></div>${practised(s.id) ? '<span class="badge done">🎧 Listen</span>' : '<span class="badge">Practise first</span>'}</a>`).join("")}</div>`;
+  }
+  function samplePage(id) {
+    const s = D.speaking.cards.find(x => x.id === id), pro = D.samples[id]; if (!s || !pro) return notFound();
+    const c = COLORS.speaking, top = back("#/speaking/samples", "Sample conversations") + head(esc(s.title), `${esc(s.profession)} · ${esc(s.setting)}`, c) + cardTabs(id, 1);
+    const open = () => {
+      const lines = [], who = s.profession === "Medicine" ? "Doctor" : s.profession === "Nursing" ? "Nurse" : "You", other = /^(s4|s14|s20|s24|s30|s42|s44|s48)$/.test(id) ? "Relative" : "Patient";
+      pro.forEach((l, i) => { const [k, t] = [l[0], l.slice(2)]; lines.push([who, t, k]); if (s.patient.lines[i]) lines.push([other, s.patient.lines[i]]); });
+      app.innerHTML = top + playerHTML("pl") + `<p class="hint">Tap a line to play from there. The coloured labels show the skill that the examiner is looking for.</p>
+        <div class="card"><div class="row-between"><b>Conversation</b><button class="chip" id="hideT">Hide text</button></div><div class="transcript convo" id="tr">${lines.map(([w, t, k]) => `<p class="${k ? "pro" : "pat"}">${k ? `<span class="badge skill-${k}">${D.sampleSkills[k][0]}</span> ` : ""}<b>${w}:</b> ${esc(t)}</p>`).join("")}</div></div>
+        <details><summary>What do the labels mean?</summary><div>${Object.entries(D.sampleSkills).map(([k, [n, m]]) => `<p><span class="badge skill-${k}">${n}</span></p>${ml(m)}`).join("")}</div></details>
+        <div class="card"><b>Now try again</b><p class="hint">Do not learn the lines by heart. Take one or two phrases that you like, and do the role play again in your own words. This is one good example, not the only right answer.</p><a class="btn small" style="--c:${c}" href="#/speaking/${id}">🗣️ Practise again</a></div>`;
+      $("#pl .exam").closest("label").remove(); $("#pl").insertAdjacentHTML("beforeend", '<input type="checkbox" class="exam" hidden>');
+      bindPlayer($("#pl"), lines.map(l => [l[0], l[1]]), { [who]: s.g === "f" ? "m" : "f", [other]: s.g || "f" }, $("#tr"), "sp_" + id);
+      $("#hideT").onclick = () => { const h = $("#tr").hidden = !$("#tr").hidden; $("#hideT").textContent = h ? "Show text" : "Hide text"; };
+    };
+    if (practised(id)) return open();
+    app.innerHTML = top + `<div class="card"><b>Try the role play first</b><p>You learn more if you speak first and then compare. When you finish, tap “Mark as practised” and come back here.</p>${ml("ആദ്യം സ്വയം സംസാരിച്ചു നോക്കുക. പിന്നെ sample കേട്ടാൽ കൂടുതൽ പഠിക്കാം.")}
+      <div style="margin-top:8px;--c:${c}"><a class="btn small" href="#/speaking/${id}">🗣️ Practise now</a><button class="btn small ghost" id="any">🎧 Listen anyway</button></div></div>`;
+    $("#any").onclick = open;
+  }
   function speakingHome() {
     const c = COLORS.speaking, done = store.get("speakingDone", []);
-    app.innerHTML = head("Speaking", "Two role plays · 3 minutes to prepare · 5 minutes each", c, "ഒറ്റയ്ക്ക് practice ചെയ്യാം: app രോഗിയുടെ വാക്കുകൾ ഉറക്കെ വായിക്കും. അല്ലെങ്കിൽ ഭർത്താവ്/സുഹൃത്ത് patient card വായിച്ച് രോഗിയായി അഭിനയിക്കാം.") + `
+    app.innerHTML = head("Speaking", "Two role plays · 3 minutes to prepare · 5 minutes each", c, "ഒറ്റയ്ക്ക് practice ചെയ്യാം: app രോഗിയുടെ വാക്കുകൾ ഉറക്കെ വായിക്കും. അല്ലെങ്കിൽ ഭർത്താവ്/സുഹൃത്ത് patient card വായിച്ച് രോഗിയായി അഭിനയിക്കാം.") + homeTabs(0) + `
       <a class="btn small" style="--c:var(--trick)" href="#/tricks">💡 Speaking tricks</a>${poolBars(["s"])}
       <div class="list" style="--c:${c}">${D.speaking.cards.map(s => `<a class="item" href="#/speaking/${s.id}"><div><b>${esc(s.title)}</b><div class="meta">${esc(s.profession)} · ${esc(s.setting)}</div></div>${done.includes(s.id) ? '<span class="badge done">Practised</span>' : '<span class="badge">Start</span>'}</a>`).join("")}</div>
       <details><summary>🗨 Useful phrases for every role play</summary><div>${Object.entries(D.speaking.phrases).map(([k, v]) => `<h4>${k}</h4><ul>${v.map(p => `<li>${esc(p)} <button class="chip" data-say="${esc(p)}">🔊</button></li>`).join("")}</ul>`).join("")}</div></details>
@@ -530,7 +557,7 @@
   function speakingCard(id) {
     const s = D.speaking.cards.find(x => x.id === id); if (!s) return notFound();
     const c = COLORS.speaking; let li = 0; let recOn = false;
-    app.innerHTML = back("#/speaking", "Speaking") + head(esc(s.title), `${esc(s.profession)} · ${esc(s.setting)}`, c) + `
+    app.innerHTML = back("#/speaking", "Speaking") + head(esc(s.title), `${esc(s.profession)} · ${esc(s.setting)}`, c) + cardTabs(id, 0) + `
       <div class="rp-card rp-cand"><b>Candidate card</b><ul>${s.candidate.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
       <div style="--c:${c}"><button class="btn" id="prep">⏱ 3-min preparation</button><button class="btn ghost" id="go">▶ Start 5-min role play</button></div>
       <div class="card" style="--c:${c}"><div class="row-between"><b>🎙 Record yourself</b><button class="btn small" id="rec">● Record</button></div><div id="recOut" class="hint">Record the whole role play, then listen back and tick the criteria below.</div></div>
@@ -539,7 +566,7 @@
       <details><summary>👥 Patient card (give to your practice partner)</summary><div class="rp-card rp-pat"><p>${esc(s.patient.brief)}</p><ol>${s.patient.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ol></div></details>
       <details><summary>🗨 Useful phrases</summary><div>${Object.entries(D.speaking.phrases).map(([k, v]) => `<h4>${k}</h4><ul>${v.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`).join("")}</div></details>
       <div class="card"><h3>After the role play: self-check</h3><div class="checklist">${[...D.speaking.criteria.linguistic, ...D.speaking.criteria.clinical].map(([t, d]) => `<label><input type="checkbox"><span><b>${t}</b><small>${d}</small></span></label>`).join("")}</div>
-        <button class="btn small" style="--c:${c}" id="done">✓ Mark as practised</button></div>`;
+        <button class="btn small" style="--c:${c}" id="done">✓ Mark as practised</button><a class="btn small ghost" style="--c:${c}" href="#/speaking/${id}/sample">🎧 Sample conversation</a></div>`;
     $("#prep").onclick = () => Timer.start(180, "Preparation", () => { TTS.say("Preparation time is over. Please begin the role play."); startRP(); });
     $("#go").onclick = startRP;
     function startRP() { Timer.start(300, "Role play", () => TTS.say("Thank you. That is the end of the role play.")); }
@@ -556,7 +583,7 @@
         if (ok) { recOn = true; $("#rec").innerHTML = "■ Stop"; $("#recOut").innerHTML = `<span class="rec-dot"></span> Recording…`; }
       } else { Rec.stop(); recOn = false; $("#rec").innerHTML = "● Record"; }
     };
-    $("#done").onclick = () => { const d = store.get("speakingDone", []); if (!d.includes(id)) { d.push(id); markDone([id]); } store.set("speakingDone", d); $("#done").textContent = "✓ Saved"; };
+    $("#done").onclick = () => { const d = store.get("speakingDone", []); if (!d.includes(id)) { d.push(id); markDone([id]); } store.set("speakingDone", d); $("#done").textContent = "✓ Saved. Now listen to the sample"; };
   }
 
   // ----- Mock exams (mix of all sections) -----
@@ -740,7 +767,7 @@
       <button class="btn" id="again" style="--c:#8a2f5b">🎲 Take again with new questions</button>
       <h2>Check your answers</h2>${review}
       ${w ? `<h2>Writing</h2><p class="hint">The app cannot mark your letter. Compare it with the model, or ask a teacher.</p><details open><summary>Your letter · ${bodyWords(X.letter)} words</summary><div class="model">${esc(X.letter) || "No letter written."}</div></details><details><summary>Model letter</summary><div class="model">${esc(w.model)}</div></details><details><summary>Self-check</summary><div>${check(D.writing.criteria)}</div></details>` : ""}
-      <h2>Speaking</h2>${sp.map(s => `<div class="card"><b>${esc(s.title)}</b><div data-rec="${s.id}">${EX.rec[s.id] ? `<audio controls src="${EX.rec[s.id]}" style="width:100%"></audio>` : `<span class="hint">No recording. Recordings are lost when the app closes.</span>`}</div></div>`).join("")}<details><summary>Self-check</summary><div>${check([...D.speaking.criteria.linguistic, ...D.speaking.criteria.clinical])}</div></details>`;
+      <h2>Speaking</h2>${sp.map(s => `<div class="card"><b>${esc(s.title)}</b><div data-rec="${s.id}">${EX.rec[s.id] ? `<audio controls src="${EX.rec[s.id]}" style="width:100%"></audio>` : `<span class="hint">No recording. Recordings are lost when the app closes.</span>`}</div><a class="btn small ghost" style="--c:var(--speak)" href="#/speaking/${s.id}/sample">🎧 Sample conversation</a></div>`).join("")}<details><summary>Self-check</summary><div>${check([...D.speaking.criteria.linguistic, ...D.speaking.criteria.clinical])}</div></details>`;
     $("#again").onclick = () => { if (confirm("Start again with new questions? The answers on this page will be replaced. Your score stays in Progress.")) startExam(X.key, store.get("prof", "Nursing")); };
   }
 
@@ -832,7 +859,7 @@
   const routes = [
     [/^\/$/, home], [/^\/reading$/, readingHome], [/^\/reading\/a\/(\w+)$/, readingA], [/^\/reading\/b\/(\d+)$/, n => readingB(+n)], [/^\/reading\/c\/(\w+)$/, readingC],
     [/^\/listening$/, listeningHome], [/^\/listening\/a\/(\w+)$/, listeningA], [/^\/listening\/b\/(\d+)$/, n => listeningB(+n)], [/^\/listening\/c\/(\w+)$/, listeningC],
-    [/^\/writing$/, writingHome], [/^\/writing\/(\w+)$/, writingCase], [/^\/speaking$/, speakingHome], [/^\/speaking\/(\w+)$/, speakingCard],
+    [/^\/writing$/, writingHome], [/^\/writing\/(\w+)$/, writingCase], [/^\/speaking$/, speakingHome], [/^\/speaking\/samples$/, samplesHome], [/^\/speaking\/(\w+)$/, speakingCard], [/^\/speaking\/(\w+)\/sample$/, samplePage],
     [/^\/tricks$/, tricksPage], [/^\/words$/, wordsPage], [/^\/progress$/, progressPage], [/^\/install$/, installPage], [/^\/exam$/, examHome], [/^\/exam\/run\/(\w+)$/, examRun], [/^\/exam\/run$/, examHome]
   ];
   function route() {

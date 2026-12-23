@@ -145,3 +145,8 @@ details>div{padding-bottom:12px}
 .pbar i{display:block;height:100%;border-radius:99px}
 .pb-row{margin:8px 0}
 .list a.item.xitem{display:block}
+.convo p{padding:8px 10px;line-height:1.55}
+.convo .pro{background:#eef6f1;margin-right:18px}
+.convo .pat{background:#fff4ec;margin-left:18px}
+.convo p.now{outline:2px solid var(--speak)}
+.skill-E{background:#fbe3ea;color:#96284f}.skill-V{background:#e8eafb;color:#3d4aa0}.skill-X{background:#fdf0d5;color:#7d5510}.skill-P,.skill-C{background:#e4f3e9;color:#1f6b3e}.skill-N{background:#fbe6e3;color:#96332a}

@@ -17,6 +17,9 @@ An installable practice app (PWA) for the Occupational English Test: Reading, Li
 ## Add more content
 Edit the files in `/data` (`reading.js`, `listening.js`, `writing.js`, `speaking.js`, `tricks.js`, `vocab.js`). After changing files, bump `VERSION` in `sw.js` so installed apps update.
 
+## Sample conversations
+`data/samples.js` holds the professional's lines for each role play (one opening and six replies), with a skill code. The patient lines come from the role-play card.
+
 ## Audio
 The MP3s in `/audio` were generated with the open-source Kokoro TTS model. `data/audio.js` lists each file and its line timings. If a script has no MP3, the app falls back to the browser's built-in voice.
 
