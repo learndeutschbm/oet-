@@ -1,0 +1,117 @@
+// Listening Part C 21–26 (3 options per question, as in the real test).
+window.OET = window.OET || {};
+OET.listening.partC.push(
+  { id: "lc21", title: "Interview: treating chronic pain", speakers: { Interviewer: "f", "Dr Osman": "m" },
+    intro: "You hear an interview with Dr Karim Osman, a consultant in pain medicine.",
+    script: [
+      ["Interviewer", "Dr Osman, how is chronic pain different from the pain you'd feel after, say, breaking an arm?"],
+      ["Dr Osman", "When you break your arm, pain is doing its job. It's telling you to rest. With chronic pain, the injury has often healed, but the alarm keeps ringing. The nervous system has become oversensitive. That's a hard message to give, because patients can hear it as 'it's all in your head', and that's not what I'm saying at all."],
+      ["Interviewer", "What do patients expect when they come to you?"],
+      ["Dr Osman", "Usually a stronger tablet, or a scan that finally finds the cause. And I understand that. But by the time they reach me, most have had several scans. Another one rarely changes anything, and it can keep people stuck, waiting for an answer that isn't coming."],
+      ["Interviewer", "So what do you offer instead?"],
+      ["Dr Osman", "We look at what the pain has taken away. One lady told me she just wanted to get down on the floor with her grandson. So that became our target, not a number on a pain scale. After four months she could do it. Her pain score, by the way, had barely moved."],
+      ["Interviewer", "Is exercise important?"],
+      ["Dr Osman", "It is, but the common mistake is doing too much on a good day. People feel better, they clean the whole house, and then they're in bed for three days. We teach pacing: a little, regularly, whether it's a good day or a bad one."],
+      ["Interviewer", "And opioids?"],
+      ["Dr Osman", "They have a place in acute pain and at the end of life. For long-term pain, the benefit tends to fade while the side effects don't. I never stop them suddenly, though. I've seen the harm that does. It has to be slow, and it has to be agreed with the patient."]],
+    questions: OET.MC([
+      ["What does Dr Osman say is difficult about explaining chronic pain?", ["Patients may think they are not being believed.", "Patients rarely understand medical terms.", "Patients expect pain to be temporary."], 0, "paraphrase", "They 'hear it as it's all in your head'."],
+      ["What is his opinion of repeated scans?", ["They are useful for reassurance.", "They may prevent patients from moving on.", "They should be offered earlier."], 1, "paraphrase", "'it can keep people stuck, waiting for an answer that isn't coming'."],
+      ["He mentions the patient and her grandson to show that", ["family support helps to reduce pain", "pain scores are the best measure of success", "progress can be made without pain decreasing"], 2, "purpose", "She reached her goal although 'her pain score… had barely moved'."],
+      ["According to Dr Osman, what mistake do patients make with exercise?", ["They overdo it when they feel well.", "They avoid it completely.", "They choose unsuitable activities."], 0, "keyword", "'doing too much on a good day'."],
+      ["What does he say about opioids for long-term pain?", ["Their side effects disappear over time.", "Their usefulness decreases over time.", "They are only effective in high doses."], 1, "paraphrase", "'the benefit tends to fade while the side effects don't'."],
+      ["How does he think opioids should be stopped?", ["as quickly as possible", "during a hospital stay", "gradually and by agreement"], 2, "keyword", "'It has to be slow, and it has to be agreed with the patient.'"]]) },
+
+  { id: "lc22", title: "Presentation: simulation training", speakers: { "Ms Farrow": "f" },
+    intro: "You hear a presentation by Beth Farrow, a clinical educator, about simulation training in hospitals.",
+    script: [
+      ["Ms Farrow", "Thanks for coming. When people hear 'simulation', they picture an expensive mannequin that blinks and breathes. We've got one of those. But some of our best sessions have used an empty bed, a phone and a colleague pretending to be a worried relative."],
+      ["Ms Farrow", "When we began, we ran sessions in the education centre. The feedback was glowing. But when we watched the same teams on the ward, they were still losing time, because they didn't know where the equipment was kept. So we moved the training to the wards themselves. It's noisier, and we do get interrupted, but we find real problems."],
+      ["Ms Farrow", "For instance, in one session a nurse ran for the emergency trolley and discovered it didn't fit through the door of the new treatment room. Nobody had noticed. I'm very glad we learned that with a mannequin."],
+      ["Ms Farrow", "The part that matters most, though, comes afterwards. The scenario takes ten minutes, and we spend thirty talking about it. I used to begin by telling people what they'd got wrong. I don't any more. I ask, 'What were you thinking at that point?' The answers are far more useful, because there's nearly always a sensible reason for what they did."],
+      ["Ms Farrow", "Staff do get nervous. Senior doctors most of all, funnily enough, as they feel they've more to lose. So we have one rule: nothing that happens in the room is reported to anyone's manager. If we broke that once, nobody would come back."],
+      ["Ms Farrow", "Does it save lives? I'd love to tell you yes. What we can show is that teams start treatment faster. Whether that leads to better outcomes for patients is much harder to prove, and we need to be honest about that."]],
+    questions: OET.MC([
+      ["What point does Ms Farrow make about equipment for simulation?", ["Simple resources can work well.", "Realistic mannequins are essential.", "Most hospitals cannot afford it."], 0, "signpost", "'some of our best sessions have used an empty bed, a phone and a colleague'."],
+      ["Why was the training moved to the wards?", ["Staff had complained about the education centre.", "Learning was not carrying over into practice.", "There were fewer interruptions there."], 1, "paraphrase", "On the ward, 'they were still losing time'. There are more interruptions, not fewer."],
+      ["The story about the trolley illustrates how training can", ["improve staff fitness", "reveal hidden safety problems", "damage expensive equipment"], 1, "purpose", "'Nobody had noticed. I'm very glad we learned that with a mannequin.'"],
+      ["How has her approach to the discussion changed?", ["She now gives feedback in writing.", "She now asks staff to explain their thinking.", "She now lists errors at the beginning."], 1, "signpost", "'I used to… I don't any more. I ask, What were you thinking at that point?'"],
+      ["Why are the sessions kept confidential?", ["to encourage people to take part", "to protect patients' information", "to meet legal requirements"], 0, "paraphrase", "'If we broke that once, nobody would come back.'"],
+      ["What does she say about the effect of simulation on patients?", ["It has been shown to save lives.", "It has made no difference.", "It has not yet been proven."], 2, "opinion", "'much harder to prove, and we need to be honest about that'."]]) },
+
+  { id: "lc23", title: "Interview: moving from child to adult care", speakers: { Interviewer: "m", "Ms Adeola": "f" },
+    intro: "You hear an interview with Tola Adeola, a nurse who supports young people with long-term conditions.",
+    script: [
+      ["Interviewer", "Tola, your job is to help teenagers move from children's to adult services. Why is that move so risky?"],
+      ["Ms Adeola", "Imagine you've had the same doctor since you were three. She knows your dog's name. Then you turn eighteen, and you're in a waiting room full of seventy-year-olds, and nobody knows you. A lot of young people simply stop coming. We may not see them again until they're in intensive care."],
+      ["Interviewer", "When do you start preparing them?"],
+      ["Ms Adeola", "At about thirteen. People think that's far too early, but it isn't about the move itself at that age. It's small things. Can you tell me the name of your medicine? Could you see me for five minutes without Mum? By seventeen, that five minutes has become the whole appointment."],
+      ["Interviewer", "How do parents feel?"],
+      ["Ms Adeola", "They're often the ones who struggle most. They've kept this child alive for years, and now we're asking them to sit outside. I never tell them to let go. I tell them their role is changing, from doing it to checking it. That tends to go down better."],
+      ["Interviewer", "What do young people say they want?"],
+      ["Ms Adeola", "We asked them, and I expected them to say evening clinics, or an app. What came top was not having to repeat their story. So we made a one-page summary, written by the young person, which goes ahead of them to the new team. It costs nothing."],
+      ["Interviewer", "And is it working?"],
+      ["Ms Adeola", "Attendance in the first year has gone up from about sixty per cent to over eighty. I'm proud of that. What bothers me is the ones with several conditions, because they end up with four different adult teams and nobody in charge. We haven't solved that one yet."]],
+    questions: OET.MC([
+      ["What does Ms Adeola say often happens after the move to adult services?", ["Patients become more independent.", "Patients lose contact with care.", "Patients ask to return."], 1, "keyword", "'A lot of young people simply stop coming.'"],
+      ["What is the aim of her work with thirteen-year-olds?", ["to build independence step by step", "to introduce them to the adult team", "to explain the risks of their condition"], 0, "paraphrase", "'small things' such as five minutes alone, which grow over time."],
+      ["How does she help parents to adjust?", ["She advises them to let go.", "She asks them to attend every appointment.", "She presents it as a change of role."], 2, "distractor", "'I never tell them to let go. I tell them their role is changing.'"],
+      ["What surprised her about the young people's answers?", ["They did not prioritise convenience or technology.", "They wanted their parents to be present.", "They preferred evening appointments."], 0, "signpost", "She expected evening clinics or an app; 'What came top was not having to repeat their story.'"],
+      ["What does she like about the one-page summary?", ["It is written by the doctor.", "It is free to provide.", "It replaces the first appointment."], 1, "keyword", "'It costs nothing.'"],
+      ["What problem remains?", ["low attendance in the first year", "a shortage of specialist nurses", "poor coordination for complex patients"], 2, "signpost", "'What bothers me is… four different adult teams and nobody in charge.'"]]) },
+
+  { id: "lc24", title: "Presentation: reducing unnecessary tests", speakers: { "Dr Lindqvist": "f" },
+    intro: "You hear a presentation by Dr Anna Lindqvist, a hospital physician, about unnecessary blood tests.",
+    script: [
+      ["Dr Lindqvist", "I'd like to begin with a confession. When I was a junior doctor, I ordered daily blood tests for every single patient. Nobody told me to. I did it because I was afraid of the consultant asking for a result I didn't have."],
+      ["Dr Lindqvist", "When we looked at our own ward last year, about four in ten blood tests made no difference to anything. The results were normal the day before, normal that day, and normal the next. You might ask what the harm is. Well, some of our longest-staying patients had lost so much blood to testing that they'd become anaemic."],
+      ["Dr Lindqvist", "The first thing we tried was sending round guidelines. I'll be frank: it had no effect whatsoever. People agreed with every word and carried on exactly as before."],
+      ["Dr Lindqvist", "So we changed the computer system. It used to let you order blood tests 'daily until discharge' with one click. We took that option out. Now you have to order them one day at a time. It's a tiny inconvenience, and it cut testing by a quarter within two months."],
+      ["Dr Lindqvist", "Some colleagues were worried we'd miss things. That was a fair concern, and I shared it. So we tracked emergency transfers and readmissions for a full year. There was no change in either. I can't promise nothing was ever missed, but the figures are reassuring."],
+      ["Dr Lindqvist", "What I'd like you to take away isn't about blood tests, really. It's that if you want people to behave differently, don't lecture them. Make the right thing the easy thing. And, if you're a consultant, stop asking for results you don't need."]],
+    questions: OET.MC([
+      ["Why did Dr Lindqvist order so many tests as a junior doctor?", ["She had been instructed to.", "She was worried about being criticised.", "She lacked clinical knowledge."], 1, "paraphrase", "'I was afraid of the consultant asking for a result I didn't have'."],
+      ["What harm from testing does she describe?", ["Patients were given the wrong treatment.", "Patients developed infections.", "Patients became short of blood."], 2, "paraphrase", "'they'd become anaemic'."],
+      ["What happened when guidelines were sent out?", ["Staff disagreed with them.", "Staff behaviour stayed the same.", "Staff ordered slightly fewer tests."], 1, "signpost", "'People agreed with every word and carried on exactly as before.'"],
+      ["How was the number of tests reduced?", ["by making repeated ordering less convenient", "by requiring a consultant's approval", "by showing staff the cost of each test"], 0, "paraphrase", "The one-click 'daily' option was removed."],
+      ["How did she respond to colleagues' concerns?", ["She considered them unreasonable.", "She collected safety data.", "She allowed some to opt out."], 1, "keyword", "'So we tracked emergency transfers and readmissions for a full year.'"],
+      ["What is the main message of her talk?", ["Changing systems works better than instructing people.", "Junior doctors need closer supervision.", "Blood tests are generally unreliable."], 0, "opinion", "'don't lecture them. Make the right thing the easy thing.'"]]) },
+
+  { id: "lc25", title: "Interview: dental health in care homes", speakers: { Interviewer: "f", "Mr Castellano": "m" },
+    intro: "You hear an interview with Marco Castellano, a dentist who visits care homes.",
+    script: [
+      ["Interviewer", "Marco, how did you come to work in care homes?"],
+      ["Mr Castellano", "By accident, really. I was asked to see one resident who'd stopped eating. Everyone thought it was her dementia. I looked in her mouth, and she had a broken tooth cutting into her tongue. We smoothed it off, and she ate lunch that same day. I couldn't stop thinking about how many others there might be."],
+      ["Interviewer", "And are there many?"],
+      ["Mr Castellano", "Yes, and it's changing. A generation ago most residents had full dentures. Now people are keeping their own teeth into their eighties and nineties, which is wonderful, but those teeth have crowns and bridges and implants. They need far more looking after than dentures ever did, and carers haven't been trained for it."],
+      ["Interviewer", "Do carers find it difficult?"],
+      ["Mr Castellano", "They do, and they told me why. It isn't that they think it's unimportant. It feels intrusive, putting something in another adult's mouth. And residents sometimes bite, or turn away. If you've got eight people to get up before breakfast, it's the thing that slips."],
+      ["Interviewer", "What do you teach them?"],
+      ["Mr Castellano", "One trick that works beautifully is standing behind the person, in front of a mirror, so they can see what's happening and their own hand can help. Coming at someone face to face with a toothbrush is quite threatening, when you think about it."],
+      ["Interviewer", "Does it matter beyond comfort?"],
+      ["Mr Castellano", "There's good evidence linking poor mouth care with pneumonia, because bacteria are breathed into the lungs. I do try not to oversell it. Cleaning teeth won't prevent every chest infection. But it's cheap, it's kind, and it should be on every care plan. In most homes I visit, it's still missing."]],
+    questions: OET.MC([
+      ["What did Marco's first care home patient show him?", ["Dementia often causes eating problems.", "Dental problems can be mistaken for something else.", "Residents rarely complain about their food."], 1, "paraphrase", "'Everyone thought it was her dementia', but it was a broken tooth."],
+      ["Why do today's residents need more dental care?", ["More of them have natural teeth.", "Their dentures are more complicated.", "They eat more sugar than before."], 0, "keyword", "'people are keeping their own teeth into their eighties and nineties'."],
+      ["What does he say about carers who neglect mouth care?", ["They do not realise it matters.", "They find it awkward and lack time.", "They believe it is a dentist's job."], 1, "signpost", "'It isn't that they think it's unimportant. It feels intrusive… it's the thing that slips.'"],
+      ["Why does he recommend using a mirror?", ["It improves the light.", "It helps carers to spot problems.", "It makes the resident feel less threatened."], 2, "paraphrase", "'Coming at someone face to face… is quite threatening'."],
+      ["What is his view of the link with pneumonia?", ["It should not be exaggerated.", "It has not been studied.", "It is the main reason for good mouth care."], 0, "opinion", "'I do try not to oversell it.'"],
+      ["What does he say about care plans?", ["They are too complicated.", "They often leave out mouth care.", "They should be written by dentists."], 1, "keyword", "'In most homes I visit, it's still missing.'"]]) },
+
+  { id: "lc26", title: "Presentation: emergency department design", speakers: { "Mr Okonkwo": "m" },
+    intro: "You hear a presentation by Emeka Okonkwo, a nurse consultant, about redesigning an emergency department.",
+    script: [
+      ["Mr Okonkwo", "Two years ago we were given the money to rebuild our emergency department. The architects showed us some beautiful plans. And one of our healthcare assistants put her hand up and said, 'Where do I put the wheelchairs?' There was nowhere. That's when we realised we had to be in the room from the start."],
+      ["Mr Okonkwo", "So before anyone drew anything else, we followed people. We tied coloured thread behind nurses, literally, on a big floor plan. One nurse walked eleven kilometres in a shift. Most of it was to one store cupboard."],
+      ["Mr Okonkwo", "The obvious answer was a bigger, better store room. We went the other way. We got rid of it. Every bay now has its own small supply, restocked overnight. Walking has dropped by nearly half."],
+      ["Mr Okonkwo", "We also asked patients. We thought they'd want more comfortable chairs. What they wanted was to know what was going on. So there's now a screen explaining each stage, and roughly how long it's taking today. Complaints about waiting have fallen, even though, and I have to be honest, the waits themselves are about the same."],
+      ["Mr Okonkwo", "Not everything worked. We built a quiet room for people with dementia, with soft lighting and pictures of the local area. It's lovely. But it's at the far end, where nobody can see in, so staff are reluctant to use it. If I had my time again, I'd put it in the middle."],
+      ["Mr Okonkwo", "If you're about to start something similar, I'd say this. Don't begin with the building. Begin with the work that people do in it. And listen to whoever moves the wheelchairs."]],
+    questions: OET.MC([
+      ["What did the healthcare assistant's question reveal?", ["The plans had overlooked practical needs.", "The budget was too small.", "The architects had not visited the site."], 0, "paraphrase", "'Where do I put the wheelchairs? There was nowhere.'"],
+      ["Why was thread used on the floor plan?", ["to decide where walls should go", "to show how far staff were walking", "to measure the size of rooms"], 1, "purpose", "'One nurse walked eleven kilometres in a shift.'"],
+      ["What did the team do about the store room?", ["They enlarged it.", "They moved it closer to patients.", "They removed it."], 2, "distractor", "'The obvious answer was a bigger, better store room. We went the other way. We got rid of it.'"],
+      ["What effect did the information screen have?", ["Waiting times became shorter.", "Fewer people complained about waiting.", "More patients left before being seen."], 1, "signpost", "Complaints fell 'even though… the waits themselves are about the same'."],
+      ["What is the problem with the quiet room?", ["its location", "its lighting", "its size"], 0, "keyword", "'it's at the far end, where nobody can see in'."],
+      ["What advice does Mr Okonkwo give?", ["Study how staff work before designing.", "Choose an experienced architect.", "Copy what other hospitals have done."], 0, "opinion", "'Begin with the work that people do in it.'"]]) }
+);
