@@ -8,6 +8,8 @@
   // Shuffle answer options into a fixed (seeded) order so the correct answer isn't always in the same place.
   function seeded(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
   function shuffleQ(q, key) { const r = seeded(key), idx = q.o.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } q.o = idx.map(i => q.o[i]); q.a = idx.indexOf(q.a); }
+  // The real Listening Part C has 3 options per question: drop the last wrong option where there are 4.
+  D.listening.partC.forEach(t => t.questions.forEach(q => { while (q.o.length > 3) { const i = q.o.length - 1 === q.a ? q.o.length - 2 : q.o.length - 1; q.o.splice(i, 1); if (i < q.a) q.a--; } }));
   [D.reading.partB, D.listening.partB].forEach(list => list.forEach(b => shuffleQ(b, b.id)));
   [D.reading.partC, D.listening.partC].forEach(list => list.forEach(t => t.questions.forEach((q, i) => shuffleQ(q, t.id + ":" + i))));
   const SET = 6, sets = list => Array.from({ length: Math.ceil(list.length / SET) }, (_, i) => list.slice(i * SET, i * SET + SET));
@@ -388,7 +390,7 @@
     const c = COLORS.listening;
     app.innerHTML = head("Listening", "About 40 minutes · 42 questions · audio plays once in the real test", c, "Audio-യിൽ British, American accents ഉള്ള natural voices ആണ്. രോഗികൾ 'um', 'er' പറയുകയും സ്വയം തിരുത്തുകയും ചെയ്യും — real exam പോലെ. ആദ്യം 0.85× speed-ൽ തുടങ്ങുക, പിന്നെ 1×, അവസാനം 1.1× ലേക്ക് മാറുക.") + `
       <a class="btn small" style="--c:var(--trick)" href="#/tricks">💡 Listening tricks first</a>
-      <div class="card"><b>🎙 Natural voices</b><p class="hint" style="margin:.3em 0 0">Recorded with human-like voices in British and American accents. Speakers hesitate, say "um" and correct themselves, as in the real test. Train at 0.85×, then 1×, then 1.1× so the real exam feels slow.</p></div>
+      <div class="card"><b>🎙 Natural voices</b><p class="hint" style="margin:.3em 0 0">AI-generated voices in British and American accents, with many different speakers. Speakers hesitate, say "um" and correct themselves, as in the real test. Train at 0.85×, then 1×, then 1.1× so the real exam feels slow.</p></div>
       <h2>Part A · Consultations</h2><p class="hint">Complete the case notes while you listen.</p>
       <div class="list" style="--c:${c}">${D.listening.partA.map(s => `<a class="item" href="#/listening/a/${s.id}"><div><b>${esc(s.title)}</b><div class="meta">12 gaps</div></div>${best(s.id) || '<span class="badge">Start</span>'}</a>`).join("")}</div>
       <h2>Part B · Workplace extracts</h2><p class="hint">Short extracts: handovers, briefings, phone calls.</p>
