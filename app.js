@@ -24,7 +24,19 @@
   const L = i => String.fromCharCode(65 + i);
   const COLORS = { reading: "var(--read)", listening: "var(--listen)", writing: "var(--write)", speaking: "var(--speak)", tricks: "var(--trick)", home: "var(--teal)" };
 
+  // done = { itemId: times completed }, shared by practice pages and mock exams
+  const setIds = id => { const m = /^(rb|lb)(\d+)$/.exec(id); return m && !id.includes("-") ? (m[1] === "rb" ? D.reading : D.listening).partB.slice((m[2] - 1) * SET, m[2] * SET).map(x => x.id) : [id]; };
+  function doneMap() {
+    let d = store.get("done", null);
+    if (!d) { d = {}; const add = id => { d[id] = (d[id] || 0) + 1; }; store.get("attempts", []).forEach(a => { if (!/-[lr]$/.test(a.id)) setIds(a.id).forEach(add); }); store.get("writingDone", []).forEach(add); store.get("speakingDone", []).forEach(add); store.set("done", d); }
+    return d;
+  }
+  function markDone(ids) { const d = doneMap(); ids.forEach(id => { d[id] = (d[id] || 0) + 1; }); store.set("done", d); }
+  const POOLS = { la: ["Listening Part A", D.listening.partA, "--listen"], lb: ["Listening Part B", D.listening.partB, "--listen"], lc: ["Listening Part C", D.listening.partC, "--listen"], ra: ["Reading Part A", D.reading.partA, "--read"], rb: ["Reading Part B", D.reading.partB, "--read"], rc: ["Reading Part C", D.reading.partC, "--read"], w: ["Writing", D.writing.cases, "--write"], s: ["Speaking", D.speaking.cards, "--speak"] };
+  const bar = (n, of, color, label) => { const p = of ? Math.round(100 * n / of) : 0; return `<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="${esc(label)}"><i style="width:${p}%;background:${color}"></i></div>`; };
+  function poolBars(keys) { const d = doneMap(); return `<div class="card">${keys.map(k => { const [n, l, c] = POOLS[k], x = l.filter(i => d[i.id]).length; return `<div class="pb-row"><div class="row-between"><span>${n}</span><small>${x} of ${l.length} done</small></div>${bar(x, l.length, `var(${c})`, n)}</div>`; }).join("")}</div>`; }
   function saveAttempt(sec, id, title, score, total) {
+    if (!/-[lr]$/.test(id)) markDone(setIds(id));
     const a = store.get("attempts", []);
     a.unshift({ sec, id, title, score, total, t: Date.now() });
     store.set("attempts", a.slice(0, 300));
@@ -197,7 +209,7 @@
         <div class="stat"><b>${store.get("writingDone", []).length}</b><small>Letters</small></div>
         <div class="stat"><b>${store.get("speakingDone", []).length}</b><small>Role plays</small></div>
       </div>
-      <a class="tile" style="--c:#8a2f5b;margin-top:12px" href="#/exam"><b>🎓 Mock exams</b><small>All sections mixed, timed like the real test · ${mockCount()} full exams + quick mix</small></a>
+      <a class="tile" style="--c:#8a2f5b;margin-top:12px" href="#/exam"><b>🎓 Mock exams</b><small>All sections mixed, timed like the real test · ${MOCKS} random exams + quick mix</small></a>
       <h2 style="margin-top:18px">Practise</h2>
       <div class="grid">
         <a class="tile" style="--c:var(--read)" href="#/reading"><span class="ic">📖</span><b>Reading</b><small>Parts A, B, C · ${D.reading.partA.length + D.reading.partB.length + D.reading.partC.length} tasks</small></a>
@@ -226,6 +238,7 @@
     const c = COLORS.reading;
     app.innerHTML = head("Reading", "60 minutes · 42 questions", c, "Part A: 15 മിനിറ്റ്, 20 ചോദ്യം (വേഗത്തിൽ വിവരം കണ്ടെത്തൽ). Part B: 6 ചെറിയ texts. Part C: 2 നീണ്ട texts, 16 ചോദ്യം.") + `
       <a class="btn small" style="--c:var(--trick)" href="#/tricks">💡 Reading tricks first</a>
+      ${poolBars(["ra", "rb", "rc"])}
       <h2>Part A · Expeditious reading (15 min)</h2><p class="hint">4 short texts, 20 questions: matching, short answers, sentence completion.</p>
       <div class="list" style="--c:${c}">${D.reading.partA.map(s => `<a class="item" href="#/reading/a/${s.id}"><div><b>${esc(s.title)}</b><div class="meta">${s.topic} · 20 questions</div></div>${best(s.id) || '<span class="badge">Start</span>'}</a>`).join("")}</div>
       <h2>Part B · Workplace texts</h2><p class="hint">Short policies, memos and emails. One 3-option question each.</p>
@@ -392,6 +405,7 @@
     app.innerHTML = head("Listening", "About 40 minutes · 42 questions · audio plays once in the real test", c, "Audio-യിൽ British, American accents ഉള്ള natural voices ആണ്. രോഗികൾ 'um', 'er' പറയുകയും സ്വയം തിരുത്തുകയും ചെയ്യും — real exam പോലെ. ആദ്യം 0.85× speed-ൽ തുടങ്ങുക, പിന്നെ 1×, അവസാനം 1.1× ലേക്ക് മാറുക.") + `
       <a class="btn small" style="--c:var(--trick)" href="#/tricks">💡 Listening tricks first</a>
       <div class="card"><b>🎙 Natural voices</b><p class="hint" style="margin:.3em 0 0">AI-generated voices in British and American accents, with many different speakers. Speakers hesitate, say "um" and correct themselves, as in the real test. Train at 0.85×, then 1×, then 1.1× so the real exam feels slow.</p></div>
+      ${poolBars(["la", "lb", "lc"])}
       <h2>Part A · Consultations</h2><p class="hint">Complete the case notes while you listen.</p>
       <div class="list" style="--c:${c}">${D.listening.partA.map(s => `<a class="item" href="#/listening/a/${s.id}"><div><b>${esc(s.title)}</b><div class="meta">12 gaps</div></div>${best(s.id) || '<span class="badge">Start</span>'}</a>`).join("")}</div>
       <h2>Part B · Workplace extracts</h2><p class="hint">Short extracts: handovers, briefings, phone calls.</p>
@@ -460,7 +474,7 @@
   function writingHome() {
     const c = COLORS.writing, done = store.get("writingDone", []);
     app.innerHTML = head("Writing", "45 minutes · one letter (referral, discharge or transfer) · about 180–200 words", c, "ആദ്യത്തെ 5 മിനിറ്റ് വായിക്കാൻ മാത്രം. പിന്നെ 40 മിനിറ്റ് എഴുതാൻ. Model letter-മായി നിങ്ങളുടെ letter താരതമ്യം ചെയ്യുക.") + `
-      <a class="btn small" style="--c:var(--trick)" href="#/tricks">💡 Writing tricks</a>
+      <a class="btn small" style="--c:var(--trick)" href="#/tricks">💡 Writing tricks</a>${poolBars(["w"])}
       <div class="list" style="--c:${c}">${D.writing.cases.map(w => `<a class="item" href="#/writing/${w.id}"><div><b>${esc(w.type)}: ${esc(w.topic)}</b><div class="meta">${esc(w.profession)}</div></div>${done.includes(w.id) ? '<span class="badge done">Written</span>' : '<span class="badge">Start</span>'}</a>`).join("")}</div>
       <div class="card"><h3>The 6 criteria examiners use</h3><div class="checklist">${D.writing.criteria.map(([t, d]) => `<label><span>•</span><span><b>${t}</b><small>${d}</small></span></label>`).join("")}</div></div>`;
   }
@@ -483,7 +497,7 @@
     const upd = () => { const n = bodyWords(ta.value); const el = $("#wc"); el.textContent = n; el.className = "wc " + (n >= 170 && n <= 220 ? "good" : n > 230 ? "warn" : ""); store.set(key, ta.value); };
     ta.addEventListener("input", upd); upd();
     $("#model").onclick = () => { const b = $("#modelBox"); b.hidden = !b.hidden; $("#model").textContent = b.hidden ? "👁 Show model letter" : "Hide model letter"; };
-    $("#done").onclick = () => { const d = store.get("writingDone", []); if (!d.includes(id)) d.push(id); store.set("writingDone", d); $("#done").textContent = "✓ Saved"; };
+    $("#done").onclick = () => { const d = store.get("writingDone", []); if (!d.includes(id)) { d.push(id); markDone([id]); } store.set("writingDone", d); $("#done").textContent = "✓ Saved"; };
     $("#copy").onclick = () => navigator.clipboard && navigator.clipboard.writeText(ta.value).then(() => $("#copy").textContent = "Copied");
     $("#exam").onclick = () => {
       ta.disabled = true; $("#exam").disabled = true;
@@ -504,7 +518,7 @@
   function speakingHome() {
     const c = COLORS.speaking, done = store.get("speakingDone", []);
     app.innerHTML = head("Speaking", "Two role plays · 3 minutes to prepare · 5 minutes each", c, "ഒറ്റയ്ക്ക് practice ചെയ്യാം: app രോഗിയുടെ വാക്കുകൾ ഉറക്കെ വായിക്കും. അല്ലെങ്കിൽ ഭർത്താവ്/സുഹൃത്ത് patient card വായിച്ച് രോഗിയായി അഭിനയിക്കാം.") + `
-      <a class="btn small" style="--c:var(--trick)" href="#/tricks">💡 Speaking tricks</a>
+      <a class="btn small" style="--c:var(--trick)" href="#/tricks">💡 Speaking tricks</a>${poolBars(["s"])}
       <div class="list" style="--c:${c}">${D.speaking.cards.map(s => `<a class="item" href="#/speaking/${s.id}"><div><b>${esc(s.title)}</b><div class="meta">${esc(s.profession)} · ${esc(s.setting)}</div></div>${done.includes(s.id) ? '<span class="badge done">Practised</span>' : '<span class="badge">Start</span>'}</a>`).join("")}</div>
       <details><summary>🗨 Useful phrases for every role play</summary><div>${Object.entries(D.speaking.phrases).map(([k, v]) => `<h4>${k}</h4><ul>${v.map(p => `<li>${esc(p)} <button class="chip" data-say="${esc(p)}">🔊</button></li>`).join("")}</ul>`).join("")}</div></details>
       <div class="card"><h3>How you're assessed</h3><b>Linguistic</b><div class="checklist">${D.speaking.criteria.linguistic.map(([t, d]) => `<label><span>•</span><span><b>${t}</b><small>${d}</small></span></label>`).join("")}</div>
@@ -542,30 +556,31 @@
         if (ok) { recOn = true; $("#rec").innerHTML = "■ Stop"; $("#recOut").innerHTML = `<span class="rec-dot"></span> Recording…`; }
       } else { Rec.stop(); recOn = false; $("#rec").innerHTML = "● Record"; }
     };
-    $("#done").onclick = () => { const d = store.get("speakingDone", []); if (!d.includes(id)) d.push(id); store.set("speakingDone", d); $("#done").textContent = "✓ Saved"; };
+    $("#done").onclick = () => { const d = store.get("speakingDone", []); if (!d.includes(id)) { d.push(id); markDone([id]); } store.set("speakingDone", d); $("#done").textContent = "✓ Saved"; };
   }
 
   // ----- Mock exams (mix of all sections) -----
-  // Saved state: { key, title, steps, i, end, ans, letter, wid }. Recordings live in memory only.
-  const EX = { rec: {} };
+  // Each exam is saved on its own: { key, title, steps, i, end, ans, letter, wid }. Recordings live in memory only.
+  const EX = { rec: {} }, MOCKS = 50;
   const PROFS = [...new Set(D.writing.cases.map(w => w.profession))];
-  const pairs = list => Math.floor(list.length / 2);
-  const mockCount = () => Math.min(pairs(D.listening.partA), Math.floor(D.listening.partB.length / SET), pairs(D.listening.partC), D.reading.partA.length, Math.floor(D.reading.partB.length / SET), pairs(D.reading.partC));
-  const exGet = () => store.get("exam", null), exSet = x => store.set("exam", x);
+  { const old = store.get("exam", null); if (old && old.key) { if (!store.get("exam:" + old.key, null)) store.set("exam:" + old.key, old); try { localStorage.removeItem("oet:exam"); } catch {} } }
+  const exGet = key => store.get("exam:" + key, null), exSet = x => store.set("exam:" + x.key, x);
   const byId = (list, id) => list.find(x => x.id === id);
-  function forProf(list, prof, k, n) {
-    const own = list.filter(x => x.profession === prof), rest = list.filter(x => x.profession === "Nursing" && prof !== "Nursing");
-    const rot = own.map((_, i) => own[(k * n + i) % own.length]);
-    return [...rot, ...rest.map((_, i) => rest[(k * n + i) % rest.length])].slice(0, n).map(x => x.id);
+  const stepIds = st => st.t === "rbc" ? [...st.b, ...st.c] : st.t === "sp" || !st.ids ? [] : st.ids;
+  // Random choice that uses everything once before anything comes back. Unfinished exams keep their questions reserved.
+  function picker(skipKey) {
+    const use = { ...doneMap() }, add = id => { use[id] = (use[id] || 0) + 1; };
+    ["quick", ...Array.from({ length: MOCKS }, (_, i) => "mock" + (i + 1))].forEach(k => { const x = k !== skipKey && exGet(k); if (x && x.i < x.steps.length) { x.steps.slice(x.i).flatMap(stepIds).forEach(add); if (x.wid && x.steps.slice(x.i).some(s => s.t === "ww")) add(x.wid); } });
+    return (list, n) => list.map(x => ({ id: x.id, u: use[x.id] || 0, r: Math.random() })).sort((a, b) => a.u - b.u || a.r - b.r).slice(0, n).map(x => x.id);
   }
+  function profPick(pick, list, prof, n) { const own = pick(list.filter(x => x.profession === prof), n); return own.length < n ? [...own, ...pick(list.filter(x => x.profession === "Nursing" && !own.includes(x.id)), n - own.length)] : own; }
   function buildFull(k, prof) {
-    const i = k - 1, two = l => [l[2 * i].id, l[2 * i + 1].id], six = l => l.slice(i * SET, i * SET + SET).map(x => x.id);
-    const la = two(D.listening.partA), lc = two(D.listening.partC), w = forProf(D.writing.cases, prof, i, 1)[0], s = forProf(D.speaking.cards, prof, i, 2);
-    return { key: "mock" + k, title: "Full mock exam " + k, wid: w, steps: [
+    const pick = picker("mock" + k), la = pick(D.listening.partA, 2), lc = pick(D.listening.partC, 2), w = profPick(pick, D.writing.cases, prof, 1)[0], s = profPick(pick, D.speaking.cards, prof, 2);
+    return { key: "mock" + k, title: "Mock exam " + k, wid: w, steps: [
       { t: "break", sec: "listening", d: "About 40 minutes · 42 questions. You hear everything once. Use headphones if you can." },
-      { t: "la", ids: [la[0]], from: 1 }, { t: "la", ids: [la[1]], from: 13 }, { t: "lb", ids: six(D.listening.partB), from: 25 }, { t: "lc", ids: [lc[0]], from: 31 }, { t: "lc", ids: [lc[1]], from: 37 },
+      { t: "la", ids: [la[0]], from: 1 }, { t: "la", ids: [la[1]], from: 13 }, { t: "lb", ids: pick(D.listening.partB, SET), from: 25 }, { t: "lc", ids: [lc[0]], from: 31 }, { t: "lc", ids: [lc[1]], from: 37 },
       { t: "break", sec: "reading", d: "60 minutes · 42 questions. Part A closes after 15 minutes and you cannot go back to it." },
-      { t: "ra", ids: [D.reading.partA[i].id], time: 900 }, { t: "rbc", b: six(D.reading.partB), c: two(D.reading.partC), time: 2700 },
+      { t: "ra", ids: pick(D.reading.partA, 1), time: 900 }, { t: "rbc", b: pick(D.reading.partB, SET), c: pick(D.reading.partC, 2), time: 2700 },
       { t: "break", sec: "writing", d: "45 minutes. For the first 5 minutes you can only read the notes." },
       { t: "wr", time: 300 }, { t: "ww", time: 2400 },
       { t: "break", sec: "speaking", d: "Two role plays. 3 minutes to prepare and 5 minutes to speak for each one." },
@@ -573,8 +588,7 @@
     ] };
   }
   function buildQuick(prof) {
-    const pick = (l, n) => l.slice().sort(() => Math.random() - 0.5).slice(0, n).map(x => x.id);
-    const own = D.speaking.cards.filter(x => x.profession === prof), s = pick(own.length ? own : D.speaking.cards, 1);
+    const pick = picker("quick"), s = profPick(pick, D.speaking.cards, prof, 1);
     return { key: "quick", title: "Quick mixed exam", steps: [
       { t: "break", sec: "listening", d: "One consultation, three short extracts and one talk. You hear everything once." },
       { t: "la", ids: pick(D.listening.partA, 1), from: 1 }, { t: "lb", ids: pick(D.listening.partB, 3), from: 13 }, { t: "lc", ids: pick(D.listening.partC, 1), from: 16 },
@@ -604,31 +618,36 @@
     return q.q ? `<div class="q"><div>${qn}${esc(q.q)}</div>${inp}</div>` : `<div class="gap">${qn} ${esc(q.pre)} ${inp} ${esc(q.post)}</div>`;
   }
 
+  function startExam(key, prof) {
+    const x = key === "quick" ? buildQuick(prof) : buildFull(+key.slice(4), prof);
+    exSet({ ...x, i: 0, end: 0, ans: {}, letter: "" }); const h = "#/exam/run/" + key; if (location.hash === h) route(); else location.hash = h;
+  }
   function examHome() {
-    const c = "#8a2f5b", cur = exGet(), hist = store.get("examHist", []), prof = store.get("prof", "Nursing");
-    const bestOf = key => { const h = hist.filter(x => x.key === key)[0]; return h ? `<span class="badge done">L ${h.l}/${h.lt} · R ${h.r}/${h.rt}</span>` : '<span class="badge">Start</span>'; };
-    app.innerHTML = back("#/", "Home") + head("Mock exams", "All sections mixed, in the real exam order. Answers are shown only at the end.", c, "യഥാർത്ഥ exam പോലെ: Listening → Reading → Writing → Speaking. Audio ഒരു തവണ മാത്രം. ഉത്തരങ്ങൾ അവസാനം മാത്രം കാണാം.") + `
-      ${cur && cur.i < cur.steps.length ? `<div class="card" style="--c:${c}"><b>${esc(cur.title)} is not finished</b><div style="margin-top:8px"><a class="btn small" href="#/exam/run">▶ Continue</a></div></div>` : ""}
+    const c = "#8a2f5b", prof = store.get("prof", "Nursing"), hist = store.get("examHist", []);
+    const all = Array.from({ length: MOCKS }, (_, i) => "mock" + (i + 1)), fin = all.filter(k => hist.some(h => h.key === k)).length;
+    const item = (key, name) => {
+      const x = exGet(key), h = hist.find(y => y.key === key), open = x && x.i < x.steps.length, n = open ? x.i : h ? 1 : 0, of = open ? x.steps.length : 1;
+      const sec = open ? (x.steps.slice(0, x.i + 1).reverse().find(s => s.t === "break") || {}).sec : "";
+      const badge = open ? `<span class="badge">▶ ${Math.round(100 * n / of)}%</span>` : h ? `<span class="badge done">L ${h.l}/${h.lt} · R ${h.r}/${h.rt}</span>` : '<span class="badge">Start</span>';
+      return `<a class="item xitem" href="#/exam/run/${key}" data-x="${key}"><span class="row-between"><b>${name}</b>${badge}</span>${bar(n, of, open || !h ? c : "var(--ok)", name)}${open ? `<span class="meta">Next: ${sec[0].toUpperCase() + sec.slice(1)}</span>` : ""}</a>`;
+    };
+    app.innerHTML = back("#/", "Home") + head("Mock exams", "All sections mixed, in the real exam order. Answers are shown only at the end.", c, "ഓരോ exam-ലും ചോദ്യങ്ങൾ random ആണ്. ചെയ്യാത്ത ചോദ്യങ്ങൾ ആദ്യം വരും. Audio ഒരു തവണ മാത്രം. ഉത്തരങ്ങൾ അവസാനം കാണാം.") + `
+      <div class="card"><div class="row-between"><b>Exams finished</b><b>${fin} of ${MOCKS}</b></div>${bar(fin, MOCKS, c, "Exams finished")}</div>
       <div class="card"><label><b>Profession</b> <span class="hint">for Writing and Speaking</span><br><select id="prof" class="search">${PROFS.map(p => `<option ${p === prof ? "selected" : ""}>${esc(p)}</option>`).join("")}</select></label></div>
-      <div class="list" style="--c:${c}"><h2>Quick mixed exam</h2><p class="hint">About 45 minutes. New random questions each time, without Writing.</p><a class="item" href="#" data-x="quick"><b>🎲 Quick mix</b>${bestOf("quick")}</a>
-      <h2>Full mock exams</h2><p class="hint">About 2 hours 45 minutes. You can take a break between sections and continue later.</p>
-      ${Array.from({ length: mockCount() }, (_, i) => `<a class="item" href="#" data-x="${i + 1}"><b>Full mock exam ${i + 1}</b>${bestOf("mock" + (i + 1))}</a>`).join("")}</div>`;
+      <div class="list" style="--c:${c}"><h2>Quick mixed exam</h2><p class="hint">About 45 minutes, without Writing.</p>${item("quick", "🎲 Quick mix")}
+      <h2>Full mock exams</h2><p class="hint">About 2 hours 45 minutes. Questions are chosen at random when you start, and new ones come first. You can take a break between sections and continue later.</p>${all.map((k, i) => item(k, "Mock exam " + (i + 1))).join("")}</div>
+      <h2>Questions used so far</h2>${poolBars(Object.keys(POOLS))}`;
     $("#prof").onchange = e => store.set("prof", e.target.value);
-    $$("[data-x]").forEach(a => a.onclick = e => {
-      e.preventDefault(); const now = exGet();
-      if (now && now.i < now.steps.length && !confirm(`Start a new exam? Your answers in "${now.title}" will be lost.`)) return;
-      const p = $("#prof").value, x = a.dataset.x === "quick" ? buildQuick(p) : buildFull(+a.dataset.x, p);
-      EX.rec = {}; exSet({ ...x, i: 0, end: 0, ans: {}, letter: "" }); location.hash = "#/exam/run";
-    });
+    $$("[data-x]").forEach(a => a.onclick = e => { if (exGet(a.dataset.x)) return; e.preventDefault(); startExam(a.dataset.x, $("#prof").value); });
   }
 
-  function examRun() {
-    const X = exGet(); if (!X) { location.hash = "#/exam"; return; }
+  function examRun(key) {
+    const X = exGet(key); if (!X) { location.hash = "#/exam"; return; }
     if (X.i >= X.steps.length) return examResult(X);
     const st = X.steps[X.i], c = { l: COLORS.listening, r: COLORS.reading, w: COLORS.writing, s: COLORS.speaking }[st.t === "break" ? st.sec[0] : st.t[0]];
-    const next = () => { X.i++; X.end = 0; exSet(X); location.hash === "#/exam/run" ? route() : 0; };
+    const next = () => { markDone(st.t === "ww" ? [X.wid] : stepIds(st)); X.i++; X.end = 0; exSet(X); if (location.hash === "#/exam/run/" + key) route(); };
     const show = (title, sub, body, btn) => {
-      app.innerHTML = `<div class="hint">${esc(X.title)}</div>` + head(title, sub, c) + `<div id="xq" style="--c:${c}">${body}</div><div style="--c:${c};margin-top:12px"><button class="btn" id="xn">${btn}</button></div>`;
+      app.innerHTML = back("#/exam", esc(X.title)) + bar(X.i, X.steps.length, c, "Exam progress") + head(title, sub, c) + `<div id="xq" style="--c:${c}">${body}</div><div style="--c:${c};margin-top:12px"><button class="btn" id="xn">${btn}</button></div>`;
       $("#xq").addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.k; if (k) { X.ans[k] = e.target.value; exSet(X); } });
       bindSelect($("#xq"));
       const qs = exQs(st);
@@ -718,9 +737,11 @@
     app.innerHTML = back("#/exam", "Mock exams") + head(esc(X.title) + ": results", "", "#8a2f5b") + `
       <div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><b>${tot.l[0]}/${tot.l[1]}</b><small>Listening</small></div><div class="stat"><b>${tot.r[0]}/${tot.r[1]}</b><small>Reading</small></div></div>
       <div class="card">${Object.entries(parts).map(([n, p]) => `<div class="row-between" style="padding:5px 0"><span>${n}</span><b>${p[0]}/${p[1]}</b></div>`).join("")}<p class="hint">Practise next: <b>${weak[0]}</b>. These are practice scores, not official OET grades.</p>${ml("ഏറ്റവും കുറഞ്ഞ score ഉള്ള part ആദ്യം practise ചെയ്യുക. ഇത് official OET grade അല്ല.")}</div>
+      <button class="btn" id="again" style="--c:#8a2f5b">🎲 Take again with new questions</button>
       <h2>Check your answers</h2>${review}
       ${w ? `<h2>Writing</h2><p class="hint">The app cannot mark your letter. Compare it with the model, or ask a teacher.</p><details open><summary>Your letter · ${bodyWords(X.letter)} words</summary><div class="model">${esc(X.letter) || "No letter written."}</div></details><details><summary>Model letter</summary><div class="model">${esc(w.model)}</div></details><details><summary>Self-check</summary><div>${check(D.writing.criteria)}</div></details>` : ""}
       <h2>Speaking</h2>${sp.map(s => `<div class="card"><b>${esc(s.title)}</b><div data-rec="${s.id}">${EX.rec[s.id] ? `<audio controls src="${EX.rec[s.id]}" style="width:100%"></audio>` : `<span class="hint">No recording. Recordings are lost when the app closes.</span>`}</div></div>`).join("")}<details><summary>Self-check</summary><div>${check([...D.speaking.criteria.linguistic, ...D.speaking.criteria.clinical])}</div></details>`;
+    $("#again").onclick = () => { if (confirm("Start again with new questions? The answers on this page will be replaced. Your score stays in Progress.")) startExam(X.key, store.get("prof", "Nursing")); };
   }
 
   // ----- Tricks -----
@@ -777,6 +798,7 @@
     app.innerHTML = head("Your progress", "Saved on this device only", COLORS.home) + `
       <div class="stats"><div class="stat"><b>${avg("reading")}</b><small>Reading avg</small></div><div class="stat"><b>${avg("listening")}</b><small>Listening avg</small></div>
       <div class="stat"><b>${store.get("writingDone", []).length}</b><small>Letters</small></div><div class="stat"><b>${store.get("speakingDone", []).length}</b><small>Role plays</small></div></div>
+      <h2>How much you have done</h2>${poolBars(Object.keys(POOLS))}<h2>Scores</h2>
       <div class="card">${a.length ? a.slice(0, 50).map(t => `<div class="row-between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(t.title)}<br><small class="hint">${new Date(t.t).toLocaleString()}</small></span><b>${t.score}/${t.total}</b></div>`).join("") : `<p class="hint">No attempts yet. Start with Reading Part A!</p>`}</div>
       <button class="btn ghost small" id="reset" style="--c:var(--bad)">Reset all progress</button>`;
     $("#reset").onclick = () => { if (confirm("Delete all saved scores and drafts on this device?")) { Object.keys(localStorage).filter(k => k.startsWith("oet:")).forEach(k => localStorage.removeItem(k)); progressPage(); } };
@@ -811,7 +833,7 @@
     [/^\/$/, home], [/^\/reading$/, readingHome], [/^\/reading\/a\/(\w+)$/, readingA], [/^\/reading\/b\/(\d+)$/, n => readingB(+n)], [/^\/reading\/c\/(\w+)$/, readingC],
     [/^\/listening$/, listeningHome], [/^\/listening\/a\/(\w+)$/, listeningA], [/^\/listening\/b\/(\d+)$/, n => listeningB(+n)], [/^\/listening\/c\/(\w+)$/, listeningC],
     [/^\/writing$/, writingHome], [/^\/writing\/(\w+)$/, writingCase], [/^\/speaking$/, speakingHome], [/^\/speaking\/(\w+)$/, speakingCard],
-    [/^\/tricks$/, tricksPage], [/^\/words$/, wordsPage], [/^\/progress$/, progressPage], [/^\/install$/, installPage], [/^\/exam$/, examHome], [/^\/exam\/run$/, examRun]
+    [/^\/tricks$/, tricksPage], [/^\/words$/, wordsPage], [/^\/progress$/, progressPage], [/^\/install$/, installPage], [/^\/exam$/, examHome], [/^\/exam\/run\/(\w+)$/, examRun], [/^\/exam\/run$/, examHome]
   ];
   function route() {
     Timer.stop(); $("#timerStop").hidden = false; TTS.stop(); Rec.stop(); Players.reset(); if (window._spAudio) window._spAudio.pause();

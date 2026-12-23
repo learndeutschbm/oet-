@@ -3,7 +3,7 @@
 An installable practice app (PWA) for the Occupational English Test: Reading, Listening, Writing and Speaking. It's a plain HTML/CSS/JS app with no build step, and it deploys to Vercel as a static site.
 
 ## Features
-- **Mock exams**: full exams in real test order (sections timed, audio once, answers at the end) and a random quick mix. The number of full exams grows with the content
+- **Mock exams**: 50 full exams in real test order plus a quick mix. Questions are random, least-used first. Progress bars for every exam and section
 - **Reading**: Part A (20 timed sets, 20 questions each), Part B (120 workplace texts in 20 exam-style sets), Part C (20 long articles)
 - **Listening**: Part A (20 consultations), Part B (120 extracts in 20 sets), Part C (20 interviews/presentations). Natural-voice recorded audio (British and American accents, with real-speech hesitations and self-corrections), speed 0.75–1.25×, a seek bar, an exam "play once" mode and tap-to-replay transcripts
 - Answer options are shuffled into a fixed order, so the correct answer isn't always in the same position

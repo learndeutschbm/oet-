@@ -141,3 +141,7 @@ details>div{padding-bottom:12px}
 .para .pn{position:absolute;left:0;top:0;font-weight:700;color:var(--c);font-size:.85rem}
 .row-between{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .hint{font-size:.85rem;color:var(--ink2)}
+.pbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;border-radius:99px}
+.pb-row{margin:8px 0}
+.list a.item.xitem{display:block}
