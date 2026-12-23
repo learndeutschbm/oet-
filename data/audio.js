@@ -286,6 +286,94 @@ OET.audio = {
    "/audio/s20_3.mp3",
    "/audio/s20_4.mp3",
    "/audio/s20_5.mp3"
+  ],
+  "s22": [
+   "/audio/s22_0.mp3",
+   "/audio/s22_1.mp3",
+   "/audio/s22_2.mp3",
+   "/audio/s22_3.mp3",
+   "/audio/s22_4.mp3",
+   "/audio/s22_5.mp3"
+  ],
+  "s21": [
+   "/audio/s21_0.mp3",
+   "/audio/s21_1.mp3",
+   "/audio/s21_2.mp3",
+   "/audio/s21_3.mp3",
+   "/audio/s21_4.mp3",
+   "/audio/s21_5.mp3"
+  ],
+  "s24": [
+   "/audio/s24_0.mp3",
+   "/audio/s24_1.mp3",
+   "/audio/s24_2.mp3",
+   "/audio/s24_3.mp3",
+   "/audio/s24_4.mp3",
+   "/audio/s24_5.mp3"
+  ],
+  "s23": [
+   "/audio/s23_0.mp3",
+   "/audio/s23_1.mp3",
+   "/audio/s23_2.mp3",
+   "/audio/s23_3.mp3",
+   "/audio/s23_4.mp3",
+   "/audio/s23_5.mp3"
+  ],
+  "s26": [
+   "/audio/s26_0.mp3",
+   "/audio/s26_1.mp3",
+   "/audio/s26_2.mp3",
+   "/audio/s26_3.mp3",
+   "/audio/s26_4.mp3",
+   "/audio/s26_5.mp3"
+  ],
+  "s25": [
+   "/audio/s25_0.mp3",
+   "/audio/s25_1.mp3",
+   "/audio/s25_2.mp3",
+   "/audio/s25_3.mp3",
+   "/audio/s25_4.mp3",
+   "/audio/s25_5.mp3"
+  ],
+  "s28": [
+   "/audio/s28_0.mp3",
+   "/audio/s28_1.mp3",
+   "/audio/s28_2.mp3",
+   "/audio/s28_3.mp3",
+   "/audio/s28_4.mp3",
+   "/audio/s28_5.mp3"
+  ],
+  "s27": [
+   "/audio/s27_0.mp3",
+   "/audio/s27_1.mp3",
+   "/audio/s27_2.mp3",
+   "/audio/s27_3.mp3",
+   "/audio/s27_4.mp3",
+   "/audio/s27_5.mp3"
+  ],
+  "s30": [
+   "/audio/s30_0.mp3",
+   "/audio/s30_1.mp3",
+   "/audio/s30_2.mp3",
+   "/audio/s30_3.mp3",
+   "/audio/s30_4.mp3",
+   "/audio/s30_5.mp3"
+  ],
+  "s29": [
+   "/audio/s29_0.mp3",
+   "/audio/s29_1.mp3",
+   "/audio/s29_2.mp3",
+   "/audio/s29_3.mp3",
+   "/audio/s29_4.mp3",
+   "/audio/s29_5.mp3"
+  ],
+  "s32": [
+   "/audio/s32_0.mp3",
+   "/audio/s32_1.mp3",
+   "/audio/s32_2.mp3",
+   "/audio/s32_3.mp3",
+   "/audio/s32_4.mp3",
+   "/audio/s32_5.mp3"
   ]
  },
  "la3": {
@@ -2491,5 +2579,89 @@ OET.audio = {
    0.8
   ],
   "dur": 14.3
+ },
+ "lc22": {
+  "src": "/audio/lc22.mp3",
+  "t": [
+   0.8,
+   14.51,
+   31.77,
+   42.96,
+   60.18,
+   73.24
+  ],
+  "dur": 85.2
+ },
+ "lc21": {
+  "src": "/audio/lc21.mp3",
+  "t": [
+   0.8,
+   6.47,
+   22.95,
+   25.68,
+   40.74,
+   43.15,
+   57.26,
+   59.78,
+   72.39,
+   74.11
+  ],
+  "dur": 88.5
+ },
+ "lc24": {
+  "src": "/audio/lc24.mp3",
+  "t": [
+   0.8,
+   14.2,
+   31.36,
+   41.3,
+   56.16,
+   71.25
+  ],
+  "dur": 84.3
+ },
+ "lc23": {
+  "src": "/audio/lc23.mp3",
+  "t": [
+   0.8,
+   8.45,
+   23.55,
+   25.97,
+   39.99,
+   42.1,
+   55.61,
+   58.03,
+   70.67,
+   72.42
+  ],
+  "dur": 86.8
+ },
+ "lc26": {
+  "src": "/audio/lc26.mp3",
+  "t": [
+   0.8,
+   15.66,
+   27.66,
+   39.07,
+   54.8,
+   69.0
+  ],
+  "dur": 78.5
+ },
+ "lc25": {
+  "src": "/audio/lc25.mp3",
+  "t": [
+   0.8,
+   3.7,
+   19.37,
+   21.04,
+   38.54,
+   40.86,
+   55.19,
+   57.22,
+   70.04,
+   72.57
+  ],
+  "dur": 88.7
  }
 };
