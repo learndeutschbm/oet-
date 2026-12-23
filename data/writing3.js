@@ -469,7 +469,7 @@ Dear Sir or Madam,
 
 Re: Mrs Bernadette Lyons, aged 61
 
-I would be grateful if you could offer Mrs Lyons support to stop smoking. She has moderately severe COPD and is highly motivated after three chest infections this winter, each requiring steroids and antibiotics.
+I would be grateful if you could offer Mrs Lyons support to stop smoking. She has severe COPD and is highly motivated after three chest infections this winter, each requiring steroids and antibiotics.
 
 Mrs Lyons has smoked 20 cigarettes a day since the age of 16 and has her first within five minutes of waking. She is now breathless after one flight of stairs.
 
