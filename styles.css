@@ -161,3 +161,4 @@ details>div{padding-bottom:12px}
 .steps mark{background:#ffe58a;color:inherit;padding:0 2px;border-radius:3px}
 .steps details.step{background:none;border:0;padding:0;margin:0}
 .steps details.step summary{padding:4px 0}
+.steps mark.cue{background:#cdeedd}

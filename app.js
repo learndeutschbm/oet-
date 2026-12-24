@@ -205,6 +205,7 @@
   function evidence(q) {
     const c = SRC.get(q); if (!c) return null;
     const e = c.k === "ra" ? EV.ra(c.s, q) : c.k === "rb" ? EV.rb(q) : c.k === "rc" ? EV.rc(c.s, q) : EV.audio(c.s.script, q, q.o ? [q.o[q.a]] : q.a);
+    const h = D.how[c.id]; if (h && h.e) { const w = h.e.match(/→ ([A-Z][a-z]+):/); return { ...e, t: h.e, hits: [], who: w ? w[1] : e.who }; }
     if (c.id in EVX) return EVX[c.id] ? { ...e, t: EVX[c.id], hits: [], para: c.id === "rc6:3" ? 2 : c.id === "rc16:7" ? 6 : e.para, who: e && e.who } : null;
     return e;
   }
@@ -212,6 +213,29 @@
   function mark(t, hits) {
     const h = hits.map(x => x.replace(/^[\s.,;:]+|[\s.,;:?!]+$/g, "")).filter(x => x.length > 0).sort((a, b) => b.length - a.length)[0]; let out = esc(t); if (!h) return out;
     const re = new RegExp(esc(h).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[–—-]/g, "[–—-]").replace(/\s+/g, "[\\s,.…]+"), "i"); return out.replace(re, m => `<mark>${m}</mark>`);
+  }
+  // Part A proof: answer in yellow, the words that match the question in green
+  function mark2(t, ans, cues) {
+    const low = t.toLowerCase(), R = [], add = (w, k) => { if (!w || (k && w.length < 4)) return; let i = -1; const b = x => !x || !/[a-z0-9]/i.test(x);
+      while ((i = low.indexOf(w.toLowerCase(), i + 1)) >= 0) if (b(t[i - 1]) && b(t[i + w.length]) && !R.some(r => i < r[1] && i + w.length > r[0])) { R.push([i, i + w.length, k]); return; } };
+    add(ans, 0); cues.forEach(w => add(w, 1)); R.sort((a, b) => a[0] - b[0]); let o = "", p = 0;
+    R.forEach(([a, z, k]) => { o += esc(t.slice(p, a)) + `<mark${k ? ' class="cue"' : ""}>${esc(t.slice(a, z))}</mark>`; p = z; }); return o + esc(t.slice(p));
+  }
+  function howCome(q, c, e, word, line, isGap) {
+    const h = D.how[c.id], b = x => `<b>“${esc(x)}”</b>`, au = c.k === "la", inQ = isGap ? (au ? "notes" : "sentence") : "question", who = e.who || "speaker";
+    const says = au ? `the ${esc(who.toLowerCase())} says` : `Text ${e.label} says`, saysML = au ? `Audio-യിൽ ${WHO[who] || esc(who)} പറയുന്നത്` : `Text ${e.label}-ൽ എഴുതിയിരിക്കുന്നത്`, inML = { notes: "Notes-ൽ", sentence: "ചോദ്യത്തിലെ വാക്യത്തിൽ", question: "ചോദ്യത്തിൽ" }[inQ];
+    const same2 = (x, y) => (" " + norm(y) + " ").includes(" " + norm(x) + " "), en = [], m = [], P = h.w ? [[h.w, h.w]] : h.p;
+    P.forEach(([x, y], i) => { const same = same2(x, y), asked = au && e.t.includes("→") && e.t.indexOf(y) >= 0 && e.t.indexOf(y) < e.t.indexOf("→");
+      en.push(same ? `The ${inQ} ${inQ === "notes" ? "say" : "says"} ${b(x)}. You ${au ? "hear" : "see"} the same word${/ /.test(x) ? "s" : ""} in ${au ? "the audio" : "Text " + e.label}.` : `The ${inQ} ${inQ === "notes" ? "say" : "says"} ${b(x)}. ${asked ? "In the question before the answer you hear" : says[0].toUpperCase() + says.slice(1)} ${b(y)}.`);
+      m.push(same ? `${inML} ${b(x)} എന്നുണ്ട്. ${au ? "Audio-യിലും" : `Text ${e.label}-ലും`} അതേ ${/ /.test(x) ? "വാക്കുകൾ" : "വാക്ക്"} ${au ? "കേൾക്കാം" : "കാണാം"}.` : `${inML} ${b(x)} എന്നുണ്ട്. ${asked ? "Audio-യിൽ അതിനു മുമ്പുള്ള ചോദ്യത്തിൽ കേൾക്കുന്നത്" : saysML} ${b(y)} എന്നാണ്.`); });
+    if (P.some(([x, y]) => !same2(x, y))) { en.push("They are about the same thing, so this is the right place."); m.push("രണ്ടും ഒരേ കാര്യത്തെ കുറിച്ചാണ്. അതുകൊണ്ട് ഉത്തരം ഇവിടെയാണ്."); }
+    else if (P.length) { en.push("So this is the right place."); m.push("അതുകൊണ്ട് ഉത്തരം ഇവിടെയാണ്."); }
+    if (q.type === "match") { en.push(`This information is in Text ${q.a}, so the answer is <b>${q.a}</b>.`); m.push(`ഈ വിവരം Text ${q.a}-ൽ ആണ്. അതുകൊണ്ട് ഉത്തരം <b>${q.a}</b>.`); }
+    else if (h.s) { en.push(`For the answer, ${says} ${b(h.s)}. ${isGap ? "In the gap" : "In short"}, write ${b(word)}.`); m.push(`ഉത്തരത്തിന് ${saysML} ${b(h.s)} എന്നാണ്. അത് ${b(word)} എന്ന് എഴുതുക.`); }
+    else { en.push(`${isGap ? "The word that fits the gap" : "The answer"} is ${b(word)}. It is in the same sentence.`); m.push(`${isGap ? "Gap-ൽ ചേരുന്നത്" : "ഉത്തരം"} അതേ വാക്യത്തിലുള്ള ${b(word)} ആണ്.`); }
+    if (h.t) { en.push(`⚠️ Trap: you also ${au ? "hear" : "see"} ${b(h.t)}. That is about something else, so do not write it.`); m.push(`⚠️ Trap: ${b(h.t)} എന്നും ${au ? "കേൾക്കും" : "കാണും"}. അത് വേറെ കാര്യമാണ്, അത് എഴുതരുത്.`); }
+    const list = a => a.map(x => `<div>${x}</div>`).join(""), thin = /^(Text [A-D][.:]?\s*)?('.*')?\.?$/.test(q.why.trim());
+    return [list(en) + (thin ? "" : `<div class="hint">Note: ${esc(q.why)}</div>`) + (isGap ? `<div>Full sentence: <i>${esc(line).replace(/_{3,}/, `<b>${esc(word)}</b>`)}</i></div>` : ""), list(m)];
   }
   const TIP = {
     signpost: ["The speaker or writer corrects or stresses something here. The last, stressed version is the answer.", "ഇവിടെ തിരുത്തി അല്ലെങ്കിൽ ഊന്നി പറയുന്നു. ആദ്യം പറഞ്ഞതല്ല, അവസാനം പറഞ്ഞതാണ് ഉത്തരം."],
@@ -233,17 +257,14 @@
     let word = gap ? plain(q.a[0]) : "", hits = e ? e.hits : [];
     if (gap && e) { const f = q.a.map(a => e.t.match(new RegExp("(?<![A-Za-z0-9])" + plain(a).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9])", "i"))).find(Boolean); if (f) { hits = [f[0]]; if (norm(f[0]) === norm(word)) word = f[0]; } }
     const line = gap ? (q.q || `${q.pre || ""} ______ ${q.post || ""}`).trim() : "", isGap = /_{3,}/.test(line);
-    const intro = !thin ? esc(q.why) + " " : gap ? "" : quote && q.o ? `The ${c.k[0] === "l" ? "speaker says" : "text says"} <i>${esc(quote)}</i>. ` : "";
-    const enWhy = q.type === "match" ? `${intro}The question asks for this: “${esc(q.q)}”. The sentence above gives exactly that information, so the answer is <b>Text ${q.a}</b>.`
-      : gap ? `${intro}${isGap ? "Put the word into the sentence" : "The question is"}: “${esc(line.replace(/[.]$/, ""))}”. ${thin ? tip[0] + " " : ""}The answer is <b>“${esc(word)}”</b>.`
-      : `${intro}${thin ? "The answer says the same thing in other words" : "So the answer is"}: <b>“${esc(plain(q.o[q.a]))}”</b>.`;
-    const mlWhy = q.type === "match" ? `${tip[1]} ചോദ്യം ചോദിക്കുന്ന വിവരം മുകളിലെ വാക്യത്തിൽ ഉണ്ട്. അതുകൊണ്ട് ഉത്തരം <b>Text ${q.a}</b>.`
-      : gap ? `${isGap ? "ഈ വാക്യം പൂർത്തിയാക്കണം" : "ചോദ്യം ഇതാണ്"}: “${esc(line.replace(/[.]$/, ""))}”. ${tip[1]} അതുകൊണ്ട് ഉത്തരം <b>“${esc(word)}”</b>.`
-      : `${esc(m)} അതുകൊണ്ട് ഉത്തരം <b>“${esc(plain(q.o[q.a]))}”</b>.`;
+    const intro = !thin ? esc(q.why) + " " : quote && q.o ? `The ${c.k[0] === "l" ? "speaker says" : "text says"} <i>${esc(quote)}</i>. ` : "";
+    const A = c.k === "la" || c.k === "ra", H = A ? D.how[c.id] : null;
+    const [enWhy, mlWhy] = A ? howCome(q, c, e, word, line, isGap) : [`${intro}${thin ? "The answer says the same thing in other words" : "So the answer is"}: <b>“${esc(plain(q.o[q.a]))}”</b>.`, `${esc(m)} അതുകൊണ്ട് ഉത്തരം <b>“${esc(plain(q.o[q.a]))}”</b>.`];
+    const proof = !e ? "" : A ? mark2(e.t, gap ? H.s || word : "", (H.w ? [H.w] : H.p.map(x => x[1]))) : mark(e.t, hits);
     const both = (en, mal) => `<div>${en}</div>${ml(mal)}`;
     return `<div class="steps"><div class="step"><b>1. Where to look</b>${both(esc(where[0]), where[1])}</div>
-      ${e ? `<div class="step"><b>2. The proof</b><blockquote>${mark(e.t, hits)}</blockquote></div>` : ""}
-      <div class="step"><b>${e ? 3 : 2}. Why this is the answer</b>${both(enWhy, mlWhy)}</div>
+      ${e ? `<div class="step"><b>2. The proof</b><blockquote>${proof}</blockquote></div>` : ""}
+      <div class="step"><b>${e ? 3 : 2}. ${A ? "How the answer comes" : "Why this is the answer"}</b>${both(enWhy, mlWhy)}</div>
       <details class="step"><summary>${e ? 4 : 3}. Trick for next time</summary><div>${tip[0] && q.o ? both(tip[0], tip[1]) : ""}${methodHTML(q.m)}</div></details></div>`;
   }
   // ---------- shared renderers ----------
