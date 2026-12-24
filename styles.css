@@ -150,8 +150,8 @@ details>div{padding-bottom:12px}
 .convo .pat{background:#fff4ec;margin-left:18px}
 .convo p.now{outline:2px solid var(--speak)}
 .skill-E{background:#fbe3ea;color:#96284f}.skill-V{background:#e8eafb;color:#3d4aa0}.skill-X{background:#fdf0d5;color:#7d5510}.skill-P,.skill-C{background:#e4f3e9;color:#1f6b3e}.skill-N{background:#fbe6e3;color:#96332a}
-.wmark{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:700 min(26vw,190px)/1 Fraunces,Georgia,serif;white-space:nowrap;color:#1c2422;opacity:.07;transform:rotate(-24deg)}
-.wmark i{font-style:normal;color:#d0103a;margin:0 .12em}
+.wmark{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:700 min(26vw,190px)/1 Fraunces,Georgia,serif;white-space:nowrap;color:rgba(28,36,34,.028);transform:rotate(-24deg)}
+.wmark i{font-style:normal;color:rgba(208,16,58,.055);margin:0 .12em}
 .love{text-align:center;font:600 1.05rem Fraunces,Georgia,serif;color:var(--ink2);margin:18px 0 6px}
 .love i{font-style:normal;color:#d0103a}
 @media print{.wmark{display:none}}
