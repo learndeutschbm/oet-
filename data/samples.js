@@ -355,6 +355,11 @@ s50: ["O|Good morning, I'm Doctor Marsh. I'm sorry to hear that you had a fall l
 "N|You can, at any time. We'll cut the dose by a small amount, and stay there for two weeks before we do anything else. Please don't stop them suddenly, as that can be dangerous. I'll see you every fortnight. If it's too fast, we'll slow down. Are you comfortable with that?"]
 };
 OET.sampleSkills = {
-  O: ["Opening", "സ്വയം പരിചയപ്പെടുത്തി open question ചോദിക്കുന്നു"], E: ["Empathy", "രോഗിയുടെ വികാരം മനസ്സിലാക്കി മറുപടി പറയുന്നു"], V: ["Patient's view", "രോഗിയുടെ ചിന്തയും ആശങ്കയും ചോദിക്കുന്നു"],
-  X: ["Explaining", "ലളിതമായ വാക്കുകളിൽ വിശദീകരിക്കുന്നു"], C: ["Checking understanding", "രോഗിക്ക് മനസ്സിലായോ എന്ന് ഉറപ്പാക്കുന്നു"], P: ["Planning together", "രോഗിയോടൊപ്പം പ്ലാൻ തീരുമാനിക്കുന്നു"], N: ["Closing safely", "എപ്പോൾ സഹായം തേടണം എന്ന് പറഞ്ഞ് അവസാനിപ്പിക്കുന്നു"]
+  O: ["Opening", "സ്വന്തം പേരും ജോലിയും പറഞ്ഞ്, രോഗിക്ക് തുറന്നു സംസാരിക്കാവുന്ന ചോദ്യം ചോദിക്കുന്നു. തുടക്കം നന്നായാൽ വിശ്വാസം വരും.", "Say who you are and ask an open question. A good start builds trust."],
+  E: ["Empathy", "രോഗിയുടെ വിഷമം കേട്ടു എന്ന് ആദ്യം പറയുന്നു, പിന്നെ മാത്രം വിവരം. ഇതിന് relationship building-ൽ mark കിട്ടും.", "Answer the feeling first, then give information. This scores for relationship building."],
+  V: ["Patient's view", "രോഗി എന്ത് ചിന്തിക്കുന്നു, എന്തിനെ പേടിക്കുന്നു എന്ന് ചോദിക്കുന്നു. അറിഞ്ഞാലേ ശരിയായ മറുപടി പറയാൻ കഴിയൂ.", "Ask what the patient thinks and fears. Then your answer fits the patient."],
+  X: ["Explaining", "ചെറിയ വാക്യങ്ങളിൽ, സാധാരണ വാക്കുകളിൽ പറയുന്നു. Medical words ഒഴിവാക്കുന്നു.", "Use short sentences and everyday words, not medical terms."],
+  C: ["Checking understanding", "രോഗിക്ക് മനസ്സിലായോ എന്ന് സ്വന്തം വാക്കിൽ പറയിപ്പിക്കുന്നു. വെറും 'മനസ്സിലായോ?' പോരാ.", "Ask the patient to say or show it back. “Do you understand?” is not enough."],
+  P: ["Planning together", "തീരുമാനം അടിച്ചേൽപ്പിക്കാതെ രോഗിയോട് ചോദിച്ച് ഒരുമിച്ച് തീരുമാനിക്കുന്നു.", "Offer choices and decide together. Do not give orders."],
+  N: ["Closing safely", "എപ്പോൾ സഹായം തേടണം, അടുത്തത് എന്ത് എന്ന് പറഞ്ഞ്, ചോദ്യമുണ്ടോ എന്ന് ചോദിച്ച് അവസാനിപ്പിക്കുന്നു.", "Say when to get help and what happens next, and ask for questions."]
 };

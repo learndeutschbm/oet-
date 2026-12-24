@@ -155,3 +155,9 @@ details>div{padding-bottom:12px}
 .love{text-align:center;font:600 1.05rem Fraunces,Georgia,serif;color:var(--ink2);margin:18px 0 6px}
 .love i{font-style:normal;color:#d0103a}
 @media print{.wmark{display:none}}
+.steps .step{margin:0 0 10px}
+.steps .step>b,.step>summary{color:var(--trick)}
+.steps blockquote{margin:4px 0;padding:8px 10px;border-left:4px solid var(--teal);background:#fff;border-radius:0 8px 8px 0}
+.steps mark{background:#ffe58a;color:inherit;padding:0 2px;border-radius:3px}
+.steps details.step{background:none;border:0;padding:0;margin:0}
+.steps details.step summary{padding:4px 0}

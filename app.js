@@ -153,14 +153,107 @@
     stop() { if (this.mr && this.mr.state !== "inactive") this.mr.stop(); }
   };
 
+  // ---------- evidence: find the sentence in the text or audio that proves an answer ----------
+  const EV = (() => {
+    const flat = s => String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, " ").replace(/[–—-]/g, " ").replace(/[^a-z0-9%.\s\u00b2\u2082]/g, "").replace(/\.(?!\d)/g, " ").replace(/\s+/g, " ").trim();
+    const ABB = /\b(a\.m|p\.m|e\.g|i\.e|Dr|Mr|Mrs|Ms|vs|C|approx)\.(?=\s|\))/g;
+    const sent = t => split(String(t).replace(ABB, (m, w) => /[ap]\.m/.test(w) && 0 ? m : w.replace(".", "\u0001") + "\u0001")).map(x => x.replace(/\u0001/g, "."));
+    const split = t => t.match(/[^.!?]+(?:[.!?](?=\d)[^.!?]*)*[.!?]*["'”’)]*\s*/g) || [t];
+    const plain = h => String(h).replace(/<\/t[dh]>\s*<t[dh][^>]*>/g, " – ").replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+    const htmlSegs = h => { const out = []; String(h).replace(/<(tr|li|p)[^>]*>([\s\S]*?)<\/\1>/g, (m, tag, x) => { if (tag === "tr" && !/<td/.test(x)) return; const t = plain(x); tag === "tr" ? out.push(t) : sent(t).forEach(z => out.push(z.trim())); }); return out.filter(Boolean); };
+    const quotes = why => (String(why).match(/['‘]((?:[^'’]|['’](?=[a-z]))+)['’](?![a-z])/g) || []).map(x => x.slice(1, -1)).flatMap(x => x.split(/…|\.\.\./)).map(x => x.replace(/\[[^\]]*\]/g, " ").trim()).filter(x => flat(x).length > 2);
+    const STOP = new Set("the a an of to and or is are be in on for with that it this as at by not from if they you your she he was were has have had but so do does what which who when how why text answer".split(" "));
+    const words = s => new Set(flat(s).split(" ").filter(w => w.length > 2 && !STOP.has(w)));
+    function pick(segs, why, answers, question) {
+      const qs = quotes(why), W = words(why), Q = words((answers[0] || "") + " " + (question || ""));
+      let best = null;
+      segs.forEach((g, i) => {
+        const f = " " + flat(g.t) + " "; let s = 0; const hits = [];
+        qs.forEach(q => { const z = flat(q); if (z && f.includes(z)) { s += 6 + Math.min(z.length, 60) / 4; hits.push(q); } });
+        answers.forEach(a => { const z = flat(a); if (z && f.includes(" " + z + " ")) { s += 3; if (!hits.length) hits.push(a); } });
+        const T = words(g.t); W.forEach(w => { if (T.has(w)) s += 0.5; }); Q.forEach(w => { if (T.has(w)) s += 0.6; });
+        if (!best || s > best.s) best = { ...g, i, s, hits, strong: hits.some(h => qs.includes(h)) };
+      });
+      return best;
+    }
+    const scriptSegs = script => script.flatMap(([w, t], l) => { const z = sent(t).map(x => x.trim()).filter(Boolean); return z.map((x, j) => ({ t: x, who: w, line: l, z, j })); });
+    // joins neighbours that also hold a quoted piece, so corrections ("…but now…") stay together
+    function spread(b, why, script) {
+      if (!b || !b.z) return b; const qs = quotes(why).map(flat); let a = b.j, c = b.j;
+      const has = x => qs.some(q => q.length > 3 && flat(x).includes(q));
+      for (let k = 0; k < b.z.length; k++) if (has(b.z[k]) && Math.abs(k - b.j) <= 2) { a = Math.min(a, k); c = Math.max(c, k); }
+      if (b.z[b.j].length < 28 && a > 0) a--;
+      let t = b.z.slice(a, c + 1).join(" "), n = script && script[b.line + 1];
+      if (/\?$/.test(t) && c === b.z.length - 1 && n && n[0] !== b.who) t += ` → ${n[0]}: ` + sent(n[1]).slice(0, 2).join("").trim();
+      return { ...b, t };
+    }
+    return { quotes, flat, words,
+      ra(set, q) { const L = q.type === "match" ? q.a : (/Text ([A-D])/.exec(q.why) || [])[1]; const T = set.texts.filter(t => !L || t.label === L); const segs = T.flatMap(t => htmlSegs(t.html).map(x => ({ t: x, label: t.label }))); return pick(segs, q.why, q.type === "match" ? [] : q.a, q.q); },
+      rb(q) { return pick(sent(q.text).map(x => ({ t: x.trim() })), q.why, [q.o[q.a]], q.q); },
+      rc(set, q) { return pick(set.paras.flatMap((p, i) => sent(p).map(x => ({ t: x.trim(), para: i + 1 }))), q.why, [q.o[q.a]], q.q); },
+      audio(script, q, ans) { return spread(pick(scriptSegs(script), q.why, ans, q.q || q.pre + " " + q.post), q.why, script); } };
+  })();
+  // sentences chosen by hand where the automatic search is not good enough ("" = there is nothing to quote)
+  const EVX = { "rc6:3": "A working parent who would otherwise lose half a day to travel and waiting can speak to a clinician in a lunch break.", "rc16:3": "", "rc16:7": "Most want to be listened to, treated with respect and given clear information.", "rc20:1": "", "lc18:2": "", "rb94": "Staff must not bring in or leave items such as plastic bags, cables or belts in patient areas.", "lc3:0": "Well, the simple answer is demand. We were turning people away by nine in the morning.", "lb80": "In about one in twenty cases, though, we have to convert to an open operation – a bigger cut – if it's not safe to continue with keyhole.", "lc26:2": "We went the other way. We got rid of it.", "rc5:2": "A patient described at handover as 'another drunk' may have the smell of alcohol investigated while a head injury goes unnoticed." };
+  // question -> where it comes from
+  const SRC = new Map();
+  D.reading.partA.forEach(s => s.questions.forEach((q, i) => SRC.set(q, { k: "ra", s, id: s.id + ":" + i })));
+  D.reading.partB.forEach(q => SRC.set(q, { k: "rb", id: q.id })); D.listening.partB.forEach(q => SRC.set(q, { k: "lb", s: q, id: q.id }));
+  D.reading.partC.forEach(s => s.questions.forEach((q, i) => SRC.set(q, { k: "rc", s, i, id: s.id + ":" + i })));
+  D.listening.partC.forEach(s => s.questions.forEach((q, i) => SRC.set(q, { k: "lc", s, i, id: s.id + ":" + i })));
+  D.listening.partA.forEach(s => s.notes.flatMap(b => b.items).forEach((q, i) => SRC.set(q, { k: "la", s, i, id: s.id + ":" + i })));
+  function evidence(q) {
+    const c = SRC.get(q); if (!c) return null;
+    const e = c.k === "ra" ? EV.ra(c.s, q) : c.k === "rb" ? EV.rb(q) : c.k === "rc" ? EV.rc(c.s, q) : EV.audio(c.s.script, q, q.o ? [q.o[q.a]] : q.a);
+    if (c.id in EVX) return EVX[c.id] ? { ...e, t: EVX[c.id], hits: [], para: c.id === "rc6:3" ? 2 : c.id === "rc16:7" ? 6 : e.para, who: e && e.who } : null;
+    return e;
+  }
+  // highlight the quoted words (or the answer) inside the sentence
+  function mark(t, hits) {
+    const h = hits.map(x => x.replace(/^[\s.,;:]+|[\s.,;:?!]+$/g, "")).filter(x => x.length > 0).sort((a, b) => b.length - a.length)[0]; let out = esc(t); if (!h) return out;
+    const re = new RegExp(esc(h).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[–—-]/g, "[–—-]").replace(/\s+/g, "[\\s,.…]+"), "i"); return out.replace(re, m => `<mark>${m}</mark>`);
+  }
+  const TIP = {
+    signpost: ["The speaker or writer corrects or stresses something here. The last, stressed version is the answer.", "ഇവിടെ തിരുത്തി അല്ലെങ്കിൽ ഊന്നി പറയുന്നു. ആദ്യം പറഞ്ഞതല്ല, അവസാനം പറഞ്ഞതാണ് ഉത്തരം."],
+    distractor: ["You also hear or see another possible answer. That one is a trap.", "മറ്റൊരു ഉത്തരവും ഇവിടെ കാണും അല്ലെങ്കിൽ കേൾക്കും. അത് trap ആണ്."],
+    paraphrase: ["The question uses different words, but the meaning is the same.", "ചോദ്യത്തിൽ വാക്കുകൾ വേറെയാണ്, പക്ഷേ അർത്ഥം ഒന്നുതന്നെ."],
+    exact: ["Copy the word exactly. Spelling counts.", "വാക്ക് അതേപടി എഴുതുക. Spelling ശരിയായിരിക്കണം."],
+    scanNum: ["Look for the number and its unit, then check what the number is about.", "Number-ഉം unit-ഉം കണ്ടുപിടിക്കുക. ആ number എന്തിനെ കുറിച്ചാണ് എന്ന് ഉറപ്പാക്കുക."],
+    predict: ["Before you listen, decide what kind of word fits the gap. Then it is easier to catch.", "കേൾക്കുന്നതിനു മുമ്പ് gap-ൽ ഏത് തരം വാക്ക് വേണം എന്ന് ഊഹിക്കുക. അപ്പോൾ പിടിക്കാൻ എളുപ്പം."],
+    keyword: ["Find the key word of the question. The answer is next to it.", "ചോദ്യത്തിലെ പ്രധാന വാക്ക് കണ്ടുപിടിക്കുക. ഉത്തരം അതിനടുത്ത് ഉണ്ടാകും."],
+    skim: ["You do not need every detail. Ask what this text is for.", "എല്ലാ വിശദാംശവും വായിക്കണ്ട. ഈ text എന്തിനുള്ളതാണ് എന്ന് നോക്കുക."]
+  };
+  const WHO = { Patient: "രോഗി", Mother: "അമ്മ", Father: "അച്ഛൻ", Daughter: "മകൾ" };
+  function explain(q) {
+    const c = SRC.get(q), e = evidence(q), gap = !q.o && q.type !== "match", plain = x => String(x).replace(/[.]$/, "");
+    const where = !e ? ["Check the whole part again. The point is what is missing.", "മുഴുവൻ ഭാഗവും നോക്കുക. ഇവിടെ എന്താണ് ഇല്ലാത്തത് എന്നതാണ് ചോദ്യം."] : c.k === "ra" ? [`Text ${e.label}: ${c.s.texts.find(t => t.label === e.label).title}`, `Text ${e.label}-ൽ നോക്കുക.`] : c.k === "rb" ? ["In this sentence of the text", "Text-ലെ ഈ വാക്യം നോക്കുക."] : c.k === "rc" ? [`Paragraph ${e.para}`, `Paragraph ${e.para}-ൽ നോക്കുക.`] : [`${e.who} says this in the audio`, `Audio-യിൽ ${WHO[e.who] || e.who} ഇങ്ങനെ പറയുന്നു.`];
+    const m = D.whyMLB[c.id] || (c.i != null && D.whyML[c.s.id] ? D.whyML[c.s.id][c.i] : ""), tip = TIP[q.m] || ["", ""];
+    const thin = /^(Text [A-D][.:]?\s*)?('.*')?\.?$/.test(q.why.trim()), quote = (q.why.match(/'.*'/) || [""])[0];
+    // show and highlight the answer exactly as it stands in the sentence
+    let word = gap ? plain(q.a[0]) : "", hits = e ? e.hits : [];
+    if (gap && e) { const f = q.a.map(a => e.t.match(new RegExp("(?<![A-Za-z0-9])" + plain(a).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9])", "i"))).find(Boolean); if (f) { hits = [f[0]]; if (norm(f[0]) === norm(word)) word = f[0]; } }
+    const line = gap ? (q.q || `${q.pre || ""} ______ ${q.post || ""}`).trim() : "", isGap = /_{3,}/.test(line);
+    const intro = !thin ? esc(q.why) + " " : gap ? "" : quote && q.o ? `The ${c.k[0] === "l" ? "speaker says" : "text says"} <i>${esc(quote)}</i>. ` : "";
+    const enWhy = q.type === "match" ? `${intro}The question asks for this: “${esc(q.q)}”. The sentence above gives exactly that information, so the answer is <b>Text ${q.a}</b>.`
+      : gap ? `${intro}${isGap ? "Put the word into the sentence" : "The question is"}: “${esc(line.replace(/[.]$/, ""))}”. ${thin ? tip[0] + " " : ""}The answer is <b>“${esc(word)}”</b>.`
+      : `${intro}${thin ? "The answer says the same thing in other words" : "So the answer is"}: <b>“${esc(plain(q.o[q.a]))}”</b>.`;
+    const mlWhy = q.type === "match" ? `${tip[1]} ചോദ്യം ചോദിക്കുന്ന വിവരം മുകളിലെ വാക്യത്തിൽ ഉണ്ട്. അതുകൊണ്ട് ഉത്തരം <b>Text ${q.a}</b>.`
+      : gap ? `${isGap ? "ഈ വാക്യം പൂർത്തിയാക്കണം" : "ചോദ്യം ഇതാണ്"}: “${esc(line.replace(/[.]$/, ""))}”. ${tip[1]} അതുകൊണ്ട് ഉത്തരം <b>“${esc(word)}”</b>.`
+      : `${esc(m)} അതുകൊണ്ട് ഉത്തരം <b>“${esc(plain(q.o[q.a]))}”</b>.`;
+    const both = (en, mal) => `<div>${en}</div>${ml(mal)}`;
+    return `<div class="steps"><div class="step"><b>1. Where to look</b>${both(esc(where[0]), where[1])}</div>
+      ${e ? `<div class="step"><b>2. The proof</b><blockquote>${mark(e.t, hits)}</blockquote></div>` : ""}
+      <div class="step"><b>${e ? 3 : 2}. Why this is the answer</b>${both(enWhy, mlWhy)}</div>
+      <details class="step"><summary>${e ? 4 : 3}. Trick for next time</summary><div>${tip[0] && q.o ? both(tip[0], tip[1]) : ""}${methodHTML(q.m)}</div></details></div>`;
+  }
   // ---------- shared renderers ----------
   function methodHTML(key) {
     const m = D.methods[key]; if (!m) return "";
     return `<span class="m">🔎 How to find it: ${esc(m.name)}</span><div class="hint">${esc(m.desc)}</div>${ml(D.methodsML[key])}`;
   }
-  function feedback(ok, ans, why, m) {
+  function feedback(ok, ans, q) {
     return `<div class="verdict ${ok ? "ok" : "no"}">${ok ? "✓ Correct" : "✗ " + esc(ans)}</div>
-      <div class="explain"><b>Why:</b> ${esc(why)}${methodHTML(m)}</div>`;
+      <div class="explain">${explain(q)}</div>`;
   }
   function mcqHTML(q, i, name, num) {
     return `<div class="q" data-i="${i}"><div><span class="qn">${num ?? i + 1}.</span>${esc(q.q)}</div>
@@ -181,7 +274,7 @@
       el.classList.add(ok ? "ok" : "no");
       $$(".opt", el).forEach((lab, j) => { if (j === q.a) lab.classList.add("right"); else if (j === v) lab.classList.add("wrong"); });
       $$("input", el).forEach(x => x.disabled = true);
-      $(".fb", el).innerHTML = feedback(ok, `Answer: ${L(q.a)}. ${q.o[q.a]}`, q.why, q.m);
+      $(".fb", el).innerHTML = feedback(ok, `Answer: ${L(q.a)}. ${q.o[q.a]}`, q);
     });
     return s;
   }
@@ -287,7 +380,7 @@
         }
         if (ok) sc++;
         el.classList.add(ok ? "ok" : "no"); $$("input", el).forEach(x => x.disabled = true);
-        $(".fb", el).innerHTML = feedback(ok, ans, q.why, q.m);
+        $(".fb", el).innerHTML = feedback(ok, ans, q);
       });
       $("#check").disabled = true;
       saveAttempt("reading", s.id, "Reading A: " + s.title, sc, s.questions.length);
@@ -430,7 +523,7 @@
         k++; const el = $(`.gap[data-n="${k}"]`, app), v = $("input", el).value;
         const ok = v.trim() !== "" && it.a.some(a => norm(a) === norm(v)); if (ok) sc++;
         el.classList.add(ok ? "ok" : "no"); $("input", el).disabled = true;
-        $(".fb", el).innerHTML = feedback(ok, "Answer: " + it.a[0], it.why, it.m);
+        $(".fb", el).innerHTML = feedback(ok, "Answer: " + it.a[0], it);
       }));
       $("#check").disabled = true; $("#trans").hidden = false;
       bindPlayer($("#pl"), s.script, s.speakers, $(".transcript"), s.id);
@@ -489,7 +582,7 @@
       <div><div class="row-between"><div><button class="btn" id="exam" style="--c:${c}">⏱ Exam timer (5 + 40 min)</button></div><span class="hint">Body words: <span class="wc" id="wc">0</span></span></div>
         <textarea id="ta" placeholder="Name of recipient&#10;Address&#10;&#10;Date&#10;&#10;Dear …,&#10;&#10;Re: …&#10;&#10;I am writing to …"></textarea>
         <div><button class="btn small" id="model" style="--c:${c}">👁 Show model letter</button><button class="btn small ghost" id="done" style="--c:${c}">✓ Mark as written</button><button class="btn small ghost" id="copy" style="--c:${c}">Copy</button></div>
-        <div id="modelBox" hidden><h3>Model letter</h3><div class="model">${esc(w.model)}</div><p class="hint">Model body: ${bodyWords(w.model)} words. Compare: which notes did the model leave out, and why?</p></div>
+        <div id="modelBox" hidden><h3>Model letter</h3><div class="model">${esc(w.model)}</div><p class="hint">Model body: ${bodyWords(w.model)} words. Compare: which notes did the model leave out, and why?</p>${whyLetter()}</div>
         <div class="card"><h3>Self-check</h3><div class="checklist">${D.writing.criteria.map(([t, d], i) => `<label><input type="checkbox" data-k="${i}"><span><b>${t}</b><small>${d}</small></span></label>`).join("")}</div></div>
       </div></div>`;
     const ta = $("#ta");
@@ -506,6 +599,10 @@
         Timer.start(2400, "Writing time", () => { ta.disabled = true; alert("Time is up! Now compare with the model letter."); });
       });
     };
+  }
+  function whyLetter() {
+    const P = [["The first sentences say why the letter was written.", "ആദ്യ വാക്യങ്ങളിൽ തന്നെ എന്തിനാണ് എഴുതുന്നത് എന്ന് പറയുന്നു. വായിക്കുന്ന ആൾക്ക് കാര്യം ഉടനെ മനസ്സിലാകും."], ["Only the notes that this reader needs are used. Old or unrelated facts are left out.", "ഈ വായനക്കാരന് വേണ്ട വിവരം മാത്രം എടുത്തു. പഴയതും ബന്ധമില്ലാത്തതും ഒഴിവാക്കി."], ["Facts about one topic stay together in one paragraph.", "ഒരു വിഷയം ഒരു paragraph-ൽ. വായിക്കാൻ എളുപ്പം."], ["Short notes became full sentences, with no slang and no short forms such as “don't”.", "ചുരുക്കെഴുത്ത് മുഴുവൻ വാക്യങ്ങളാക്കി. “don't” അല്ല, “do not”."], ["The letter says clearly what the reader should do next.", "ഇനി എന്ത് ചെയ്യണം എന്ന് വ്യക്തമായി ആവശ്യപ്പെടുന്നു."]];
+    return `<details><summary>💡 Why is this a good letter?</summary><div>${P.map(([en, m], i) => `<div class="step"><b>${i + 1}.</b> ${en}${ml(m)}</div>`).join("")}</div></details>`;
   }
   function bodyWords(t) {
     let body = t;
@@ -531,7 +628,7 @@
       pro.forEach((l, i) => { const [k, t] = [l[0], l.slice(2)]; lines.push([who, t, k]); if (s.patient.lines[i]) lines.push([other, s.patient.lines[i]]); });
       app.innerHTML = top + playerHTML("pl") + `<p class="hint">Tap a line to play from there. The coloured labels show the skill that the examiner is looking for.</p>
         <div class="card"><div class="row-between"><b>Conversation</b><button class="chip" id="hideT">Hide text</button></div><div class="transcript convo" id="tr">${lines.map(([w, t, k]) => `<p class="${k ? "pro" : "pat"}">${k ? `<span class="badge skill-${k}">${D.sampleSkills[k][0]}</span> ` : ""}<b>${w}:</b> ${esc(t)}</p>`).join("")}</div></div>
-        <details><summary>What do the labels mean?</summary><div>${Object.entries(D.sampleSkills).map(([k, [n, m]]) => `<p><span class="badge skill-${k}">${n}</span></p>${ml(m)}`).join("")}</div></details>
+        <details><summary>What do the labels mean?</summary><div>${Object.entries(D.sampleSkills).map(([k, [n, m, en]]) => `<p><span class="badge skill-${k}">${n}</span> ${en}</p>${ml(m)}`).join("")}</div></details>
         <div class="card"><b>Now try again</b><p class="hint">Do not learn the lines by heart. Take one or two phrases that you like, and do the role play again in your own words. This is one good example, not the only right answer.</p><a class="btn small" style="--c:${c}" href="#/speaking/${id}">🗣️ Practise again</a></div>`;
       $("#pl .exam").closest("label").remove(); $("#pl").insertAdjacentHTML("beforeend", '<input type="checkbox" class="exam" hidden>');
       bindPlayer($("#pl"), lines.map(l => [l[0], l[1]]), { [who]: s.g === "f" ? "m" : "f", [other]: s.g || "f" }, $("#tr"), "sp_" + id);
@@ -747,7 +844,7 @@
     const tot = { l: [0, 0], r: [0, 0] }; let review = "", parts = {};
     const row = (x, n) => { const v = X.ans[x.k], ok = exOK(x, v), q = x.q, txt = q.q || `${q.pre} ____ ${q.post}`;
       const yours = v == null || v === "" ? "no answer" : x.kind === "mcq" ? q.o[+v] : v, ans = x.kind === "mcq" ? q.o[q.a] : x.kind === "match" ? "Text " + q.a : q.a[0];
-      return `<div class="q ${ok ? "ok" : "no"}"><div><span class="qn">${n}.</span>${esc(txt)}</div><div class="hint">Your answer: ${esc(yours)}</div>${feedback(ok, "Answer: " + ans, q.why, q.m)}</div>`; };
+      return `<div class="q ${ok ? "ok" : "no"}"><div><span class="qn">${n}.</span>${esc(txt)}</div><div class="hint">Your answer: ${esc(yours)}</div>${feedback(ok, "Answer: " + ans, q)}</div>`; };
     X.steps.forEach(st => { const qs = exQs(st); if (!qs.length) return;
       const g = st.t[0] === "l" ? "l" : "r", chunks = st.t === "rbc" ? [["Reading Part B", qs.slice(0, st.b.length), st.b.length === SET ? 21 : 1], ["Reading Part C", qs.slice(st.b.length), (st.b.length === SET ? 21 : 1) + st.b.length]] : [[PART[st.t], qs, st.from || 1]];
       chunks.forEach(([name, list, from]) => { const s = list.filter(x => exOK(x, X.ans[x.k])).length; tot[g][0] += s; tot[g][1] += list.length; const p = parts[name] = parts[name] || [0, 0]; p[0] += s; p[1] += list.length;
@@ -766,7 +863,7 @@
       <div class="card">${Object.entries(parts).map(([n, p]) => `<div class="row-between" style="padding:5px 0"><span>${n}</span><b>${p[0]}/${p[1]}</b></div>`).join("")}<p class="hint">Practise next: <b>${weak[0]}</b>. These are practice scores, not official OET grades.</p>${ml("ഏറ്റവും കുറഞ്ഞ score ഉള്ള part ആദ്യം practise ചെയ്യുക. ഇത് official OET grade അല്ല.")}</div>
       <button class="btn" id="again" style="--c:#8a2f5b">🎲 Take again with new questions</button>
       <h2>Check your answers</h2>${review}
-      ${w ? `<h2>Writing</h2><p class="hint">The app cannot mark your letter. Compare it with the model, or ask a teacher.</p><details open><summary>Your letter · ${bodyWords(X.letter)} words</summary><div class="model">${esc(X.letter) || "No letter written."}</div></details><details><summary>Model letter</summary><div class="model">${esc(w.model)}</div></details><details><summary>Self-check</summary><div>${check(D.writing.criteria)}</div></details>` : ""}
+      ${w ? `<h2>Writing</h2><p class="hint">The app cannot mark your letter. Compare it with the model, or ask a teacher.</p><details open><summary>Your letter · ${bodyWords(X.letter)} words</summary><div class="model">${esc(X.letter) || "No letter written."}</div></details><details><summary>Model letter</summary><div class="model">${esc(w.model)}</div>${whyLetter()}</details><details><summary>Self-check</summary><div>${check(D.writing.criteria)}</div></details>` : ""}
       <h2>Speaking</h2>${sp.map(s => `<div class="card"><b>${esc(s.title)}</b><div data-rec="${s.id}">${EX.rec[s.id] ? `<audio controls src="${EX.rec[s.id]}" style="width:100%"></audio>` : `<span class="hint">No recording. Recordings are lost when the app closes.</span>`}</div><a class="btn small ghost" style="--c:var(--speak)" href="#/speaking/${s.id}/sample">🎧 Sample conversation</a></div>`).join("")}<details><summary>Self-check</summary><div>${check([...D.speaking.criteria.linguistic, ...D.speaking.criteria.clinical])}</div></details>`;
     $("#again").onclick = () => { if (confirm("Start again with new questions? The answers on this page will be replaced. Your score stays in Progress.")) startExam(X.key, store.get("prof", "Nursing")); };
   }

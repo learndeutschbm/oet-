@@ -191,5 +191,5 @@ OET.reading.partA.push(
       [17, "For the first hour, observations are done every ______.", ["15 minutes", "fifteen minutes"], "scanNum", "Text C."],
       [18, "Fentanyl doses should not be increased within ______.", ["72 hours", "seventy-two hours", "3 days"], "scanNum", "Text D."],
       [19, "Two opioids should not be prescribed ______ at the same time.", ["as required", "'as required'", "prn"], "exact", "Text D."],
-      [20, "Old patches must be ______ before applying new ones.", ["removed"], "exact", "Text D."]]) }
+      [20, "Before applying a new patch, staff should ______ the old one.", ["remove"], "exact", "Text D."]]) }
 );
