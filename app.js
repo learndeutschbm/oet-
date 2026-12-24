@@ -230,7 +230,7 @@
         <p class="hint">Grade B = 350 out of 500. As a rough guide, teachers often say about 30 of 42 correct in Reading or Listening is near Grade B, but OET does not publish an official conversion.</p>
         ${ml("Grade B = 500-ൽ 350. Reading / Listening-ൽ 42-ൽ ഏകദേശം 30 ശരിയായാൽ Grade B-ക്ക് അടുത്ത് എന്നാണ് പൊതുവെ പറയുന്നത് (official conversion അല്ല).")}
       </div>
-      <p class="notice">All practice texts are original and written for language practice. They are not clinical guidelines.</p>`;
+      <p class="notice">All practice texts are original and written for language practice. They are not clinical guidelines.</p><div class="love">B <i>♥︎</i> M</div>`;
   }
 
   // ----- Reading -----
