@@ -169,3 +169,9 @@ details>div{padding-bottom:12px}
 @media(max-width:420px){.brand{gap:6px}.brand-logo{height:24px}.brand-text{font-size:.95rem}}
 .brand-text{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;color:#231b31}
 .brand-text i{font-style:normal;color:#e8273f}
+.brand-logo{height:20px}
+.brand-text{color:var(--teal);font-weight:700}
+.brand-text i{color:#cf4a55}
+.wmark img{width:min(46vw,340px)}
+.love img{width:56px;opacity:.75}
+@media(max-width:420px){.brand-logo{height:18px}}
