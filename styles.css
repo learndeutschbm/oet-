@@ -162,3 +162,8 @@ details>div{padding-bottom:12px}
 .steps details.step{background:none;border:0;padding:0;margin:0}
 .steps details.step summary{padding:4px 0}
 .steps mark.cue{background:#cdeedd}
+.brand-logo{height:28px;width:auto;display:block}
+.brand-text{white-space:nowrap}
+.wmark img{width:min(62vw,460px);height:auto;opacity:.04}
+.love img{width:84px;height:auto}
+@media(max-width:420px){.brand{gap:6px}.brand-logo{height:24px}.brand-text{font-size:.95rem}}
